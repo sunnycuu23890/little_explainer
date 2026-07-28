@@ -1,0 +1,88 @@
+/* ═══ 带走块样式基线 blocks.css v1(2026-07-12)═══
+   仅 takeaway 标记的文章页由 build.py 注入(与 blocks.js 成对)。
+   正文只写声明式标记(.alist/.trycard/.tpack),样式全在这里——生成模型勿写这些块的样式。
+   配色继承文章自己的 --p-* 变量(在 #body-<slug> 上定义),带兜底值。
+   ⚠️ 版本化只增不改:改样式先想清楚会影响所有已发布 takeaway 文章。 */
+
+/* ── 通用按钮 ── */
+.article-body .tk-btn{appearance:none;cursor:pointer;border:1px solid var(--p-line,#e7e1d4);
+  background:color-mix(in srgb,#fff 88%,transparent);border-radius:8px;
+  font-family:"Space Grotesk","PingFang SC",ui-monospace,monospace;font-size:12px;
+  color:var(--p-dim,#6b6357);padding:5px 12px;line-height:1.4;transition:.15s;
+  display:inline-flex;align-items:center;gap:5px;-webkit-user-select:none;user-select:none}
+.article-body .tk-btn:hover{border-color:var(--p-accent,#df5130);color:var(--p-accent,#df5130)}
+.article-body .tk-btn.ok{border-color:#2f7d57;color:#2f7d57;background:color-mix(in srgb,#2f7d57 8%,#fff)}
+.article-body .tk-btn.tk-main{background:var(--p-accent,#df5130);border-color:var(--p-accent,#df5130);
+  color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:9px}
+.article-body .tk-btn.tk-main:hover{filter:brightness(1.08);color:#fff}
+.article-body .tk-btn.tk-main.ok{background:#2f7d57;border-color:#2f7d57;filter:none}
+
+/* ── T1:snippet 复制按钮(注入式)── */
+.article-body .snippet{position:relative}
+.article-body .snippet .tk-btn{position:absolute;top:9px;right:9px;z-index:3}
+
+/* ── T6:表格速查卡按钮条(注入式,表格上方右对齐)── */
+.article-body .tk-tblbar{display:flex;justify-content:flex-end;margin:14px 0 -8px}
+
+/* ── T3:行动清单 .alist ── */
+.article-body .alist{background:color-mix(in srgb,#fff 72%,transparent);border:1px solid var(--p-line,#e7e1d4);
+  border-radius:14px;margin:26px 0;overflow:hidden}
+.article-body .alist .al-h{font-family:"Space Grotesk","PingFang SC",monospace;font-size:14px;font-weight:700;
+  color:var(--p-ink,#26211f);padding:14px 18px 12px;border-bottom:1px solid var(--p-line,#e7e1d4);
+  display:flex;align-items:center;gap:8px}
+.article-body .alist .al-prog{margin-left:auto;font-size:12px;font-weight:400;color:var(--p-dim,#6b6357)}
+.article-body .alist label{display:flex;gap:12px;align-items:flex-start;padding:13px 18px;cursor:pointer;
+  border-bottom:1px solid color-mix(in srgb,var(--p-line,#e7e1d4) 55%,transparent);transition:.15s;margin:0}
+.article-body .alist label:hover{background:color-mix(in srgb,var(--p-accent,#df5130) 4%,transparent)}
+.article-body .alist input[type="checkbox"]{appearance:none;-webkit-appearance:none;flex:0 0 20px;width:20px;height:20px;
+  margin:3px 0 0;border:1.5px solid color-mix(in srgb,var(--p-dim,#6b6357) 55%,transparent);border-radius:6px;
+  cursor:pointer;position:relative;transition:.15s;background:#fff}
+.article-body .alist input[type="checkbox"]:checked{background:#2f7d57;border-color:#2f7d57}
+.article-body .alist input[type="checkbox"]:checked::after{content:"✓";position:absolute;inset:0;display:flex;
+  align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:800}
+.article-body .alist .al-tx{font-size:15px;line-height:1.75;color:var(--p-ink,#26211f)}
+.article-body .alist .al-tx .al-d{display:block;font-size:13px;color:var(--p-dim,#6b6357);margin-top:2px}
+.article-body .alist input:checked ~ .al-tx{opacity:.55}
+.article-body .alist .al-foot{display:flex;align-items:center;gap:10px;padding:12px 18px}
+.article-body .alist .al-foot .tk-hint{font-size:12px;color:var(--p-dim,#6b6357);
+  font-family:"Space Grotesk","PingFang SC",monospace}
+
+/* ── T9:上手卡 .trycard ── */
+.article-body .trycard{background:color-mix(in srgb,#fff 72%,transparent);
+  border:1.5px solid color-mix(in srgb,var(--p-accent,#df5130) 38%,var(--p-line,#e7e1d4));
+  border-radius:14px;margin:26px 0;padding:18px 20px}
+.article-body .trycard .tc-h{font-family:"Space Grotesk","PingFang SC",monospace;font-size:15px;font-weight:800;
+  color:var(--p-ink,#26211f);margin-bottom:10px}
+.article-body .trycard .tc-row{display:flex;gap:12px;align-items:baseline;font-size:14.5px;line-height:1.85;
+  color:var(--p-ink,#26211f)}
+.article-body .trycard .tc-k{flex:0 0 44px;font-family:"Space Grotesk","PingFang SC",monospace;font-size:12px;
+  color:var(--p-dim,#6b6357);letter-spacing:.05em}
+.article-body .trycard .tc-row a{color:var(--p-accent,#df5130);font-weight:600;word-break:break-all}
+.article-body .trycard .tk-btn{margin-top:12px}
+
+/* ── T5:带走包 .tpack ── */
+.article-body .tpack{background:linear-gradient(135deg,color-mix(in srgb,var(--p-accent,#df5130) 7%,#fff),
+  color-mix(in srgb,#fff 80%,transparent) 55%);
+  border:1.5px solid color-mix(in srgb,var(--p-accent,#df5130) 36%,var(--p-line,#e7e1d4));
+  border-radius:16px;margin:34px 0 10px;padding:20px 22px}
+.article-body .tpack .tp-h{font-size:17px;font-weight:800;color:var(--p-ink,#26211f);
+  display:flex;align-items:center;gap:9px;margin-bottom:4px}
+.article-body .tpack .tp-sub{font-size:13.5px;color:var(--p-dim,#6b6357);line-height:1.7;margin-bottom:12px}
+.article-body .tpack ul.tp-list{list-style:none;margin:0 0 14px;padding:0}
+.article-body .tpack ul.tp-list li{display:flex;gap:9px;align-items:baseline;font-size:14px;line-height:1.95;
+  color:var(--p-ink,#26211f);padding-left:0}
+.article-body .tpack ul.tp-list li::before{content:"▸";color:var(--p-accent,#df5130);
+  font-family:"Space Grotesk",monospace}
+.article-body .tpack .tp-btns{display:flex;gap:10px;flex-wrap:wrap}
+
+/* ── toast ── */
+.tk-toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(16px);
+  background:var(--p-ink,#26211f);color:#f6f4ef;font-family:"Space Grotesk","PingFang SC",monospace;
+  font-size:13px;border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;
+  transition:.25s;z-index:99;max-width:86vw;text-align:center}
+.tk-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:560px){
+  .article-body .snippet .tk-btn{position:static;margin:10px 16px 12px}
+  .article-body .tpack .tp-btns .tk-btn{flex:1;justify-content:center}
+}

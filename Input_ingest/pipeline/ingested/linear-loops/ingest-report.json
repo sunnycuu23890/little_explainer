@@ -1,0 +1,54 @@
+{
+  "url": "https://best.xiaohu.ai/article/linear-loops/",
+  "slug": "linear-loops",
+  "fetched_at": "2026-07-23T09:38:42+00:00",
+  "mode": "ssr",
+  "adapter": null,
+  "artifacts": [
+    {
+      "name": "original.md",
+      "ok": true,
+      "method": "jina_reader",
+      "path": "ingested/linear-loops/original.md",
+      "bytes": 22493,
+      "seconds": 4.6,
+      "error": null
+    },
+    {
+      "name": "original-page.html",
+      "ok": true,
+      "method": "direct",
+      "path": "ingested/linear-loops/original-page.html",
+      "bytes": 85832,
+      "seconds": 0.0,
+      "error": null
+    },
+    {
+      "name": "original-content.html",
+      "ok": true,
+      "method": "markdown_it",
+      "path": "ingested/linear-loops/original-content.html",
+      "bytes": 24456,
+      "seconds": 0.0,
+      "error": null
+    }
+  ],
+  "image_checks": [
+    {
+      "url": "https://best.xiaohu.ai/media/linear-loops/6902521b8d5f52eaa4f8cbc3ac9c98d547b3a27a-8666f673.png",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://best.xiaohu.ai/media/linear-loops/500613e72b5c9e1637feffd6c4c0e7e331770fdf-8fa0aad5.png",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://best.xiaohu.ai/media/linear-loops/fd188bde19309e260dd9c92798b3a89b5cf2a1d8-52613230.png",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "warnings": []
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security incident disclosure — July 2026</title>
+<style>
+body{max-width:760px;margin:2rem auto;padding:0 1.2rem;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;color:#222}
+img{max-width:100%;height:auto;display:block;margin:1rem auto}
+h1,h2,h3{line-height:1.35}
+pre{overflow-x:auto;background:#f6f6f6;padding:1rem;border-radius:6px}
+code{background:#f2f2f2;padding:.1em .35em;border-radius:4px;font-size:.92em}
+pre code{background:none;padding:0}
+blockquote{border-left:4px solid #ddd;margin-left:0;padding-left:1rem;color:#555}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.4em .7em}
+@media(prefers-color-scheme:dark){body{background:#111;color:#ddd}pre{background:#1c1c1c}code{background:#222}blockquote{border-color:#444;color:#aaa}td,th{border-color:#444}}
+</style>
+</head>
+<body>
+<h1>Security incident disclosure — July 2026</h1>
+<p>Earlier this week, we detected and responded to an intrusion into part of our production infrastructure. This one was different from anything we had handled before in one important way: it was driven, end to end, by an autonomous AI agent system - and we detected and dissected it largely with AI of our own.</p>
+<p>We identified unauthorized access to a limited set of internal datasets and to several credentials used by our services. We are still completing our assessment of whether any partner or customer data was affected, and we will contact any affected parties directly as required. We have found no evidence of tampering with public, user-facing models, datasets, or Spaces, and our software supply chain (container images and published packages) was verified clean.</p>
+<h2>What happened</h2>
+<p>The intrusion started where AI platforms are uniquely exposed: the data-processing pipeline. A malicious dataset abused two code-execution paths in our dataset processing (a remote-code dataset loader and a template-injection in a dataset configuration) to run code on a processing worker. From there, the actor escalated to node-level access, harvested cloud and cluster credentials, and moved laterally into several internal clusters over a weekend.</p>
+<p>The campaign was run by an autonomous agent framework (appearing to be built on an agentic security-research harness - used LLM still not known) executing many thousands of individual actions across a swarm of short-lived sandboxes, with self-migrating command-and-control staged on public services. This matches the &quot;agentic attacker&quot; scenario the industry has been forecasting.</p>
+<h2>What we did</h2>
+<ul>
+<li>Fixed the root vulnerability: the dataset code-execution paths used for initial access are closed.</li>
+<li>Eradicated the attacker's foothold across the affected clusters and rebuilt the compromised nodes.</li>
+<li>Revoked and rotated the affected credentials and tokens, and began a broader precautionary rotation of secrets.</li>
+<li>Deployed additional guardrails and stricter admission controls on our clusters.</li>
+<li>Improved our detection and alerting so a high-severity signal pages a responder in minutes, any day of the week.</li>
+</ul>
+<p>We are working with outside cybersecurity forensic specialists to investigate the issue and review our security policies and procedures. Finally, we have also reported this incident to law enforcement agencies.</p>
+<h2>For our community</h2>
+<p>As a precaution, we recommend rotating any access tokens and reviewing recent activity on your account. If you believe you are affected, or want to report a security concern, contact us at security@huggingface.co.</p>
+<p>We are grateful to the teams across Hugging Face who responded around the clock, and we are sorry for any disruption this caused. Security is never finished; we will keep raising the bar.</p>
+<h2>Analyzing an AI-driven intrusion</h2>
+<p>The attack was initially surfaced through AI-assisted detection. Our anomaly-detection pipeline uses LLM-based triage over security telemetry to separate real signals from the daily noise, and it was the correlation of those signals that flagged the compromise.</p>
+<p>To understand what a swarm of tens of thousands of automated actions did, we ran LLM-driven analysis agents over the full attacker action log, comprised of more than 17,000 recorded events. This allowed us to reconstruct the timeline, extract indicators of compromise, map the credentials touched, and separate genuine impact from decoy activity. Thanks to this approach, we were able to do in hours what would usually take days, and match the adversary's speed.</p>
+<p>The choice of models we could use for this analysis was constrained in a way we did not anticipate; we describe this below.</p>
+<h3>The asymmetry problem</h3>
+<p>When we started the log analysis, we first used frontier models behind commercial APIs. This did not work: the analysis requires submitting large volumes of real attack commands, exploit payloads, and C2 artifacts, and these requests were blocked by the providers' safety guardrails, which cannot distinguish an incident responder from an attacker. We ran the forensic analysis instead on GLM 5.2, an open-weight model, on our own infrastructure. This had a second benefit: no attacker data, and none of the credentials it referenced, left our environment.</p>
+<p>This experience points to a gap worth planning for. We do not know which model powered the attacker's agents, whether a jailbroken hosted model or an unrestricted open-weight one; either way, the attacker was bound by no usage policy, while our own forensic work was blocked by the guardrails of the hosted models we first tried. The practical lesson for defenders: have a capable model you can run on your own infrastructure vetted and ready <em>before</em> an incident, both to avoid guardrail lockout and to keep attacker data and credentials from leaving your environment. This is not an argument against safety measures on hosted models, and we are sharing this feedback with the providers concerned.</p>
+<h2>What this means</h2>
+<p>Autonomous, AI-driven offensive tooling is no longer theoretical. It lowers the cost of running a broad, patient, multi-stage campaign, and it operates at machine speed. Defending an online platform now means treating the data and model surface as a first-class attack surface, and using AI on defense to keep pace. We will keep investing there, and keep sharing what we learn.</p>
+
+</body>
+</html>

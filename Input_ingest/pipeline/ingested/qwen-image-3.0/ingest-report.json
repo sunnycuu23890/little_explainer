@@ -1,0 +1,54 @@
+{
+  "url": "https://qwen.ai/blog?id=qwen-image-3.0",
+  "slug": "qwen-image-3.0",
+  "fetched_at": "2026-07-23T09:38:07+00:00",
+  "mode": "spa",
+  "adapter": "QwenBlogAdapter",
+  "artifacts": [
+    {
+      "name": "original.md",
+      "ok": true,
+      "method": "jina_reader",
+      "path": "ingested/qwen-image-3.0/original.md",
+      "bytes": 10724,
+      "seconds": 2.3,
+      "error": null
+    },
+    {
+      "name": "original-page.html",
+      "ok": true,
+      "method": "jina_reader_html",
+      "path": "ingested/qwen-image-3.0/original-page.html",
+      "bytes": 144264,
+      "seconds": 9.2,
+      "error": null
+    },
+    {
+      "name": "original-content.html",
+      "ok": true,
+      "method": "markdown_it",
+      "path": "ingested/qwen-image-3.0/original-content.html",
+      "bytes": 12718,
+      "seconds": 0.0,
+      "error": null
+    }
+  ],
+  "image_checks": [
+    {
+      "url": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/banner.png",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/update1.png",
+      "status": 200,
+      "ok": true
+    },
+    {
+      "url": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/update2.png",
+      "status": 200,
+      "ok": true
+    }
+  ],
+  "warnings": []
+}

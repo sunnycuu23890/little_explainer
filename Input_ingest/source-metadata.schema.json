@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Input source metadata",
+  "type": "object",
+  "required": [
+    "schema_version", "source_type", "platform", "url", "canonical_url",
+    "title", "discovery", "required_coverage"
+  ],
+  "properties": {
+    "schema_version": { "const": 1 },
+    "source_type": { "enum": ["article", "video", "github_repository", "product_hunt"] },
+    "platform": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https?://" },
+    "canonical_url": { "type": "string", "pattern": "^https?://" },
+    "title": { "type": "string", "minLength": 1 },
+    "adapter": { "type": ["string", "null"] },
+    "discovery": {
+      "type": "object",
+      "properties": {
+        "list_title": { "type": "string" },
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "discovered_via": { "type": "string" },
+        "also_in": { "type": "array", "items": { "type": "string" } },
+        "brief": { "type": "string" }
+      }
+    },
+    "required_coverage": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "what_it_is", "core_capabilities", "target_users",
+          "how_to_use", "limitations", "evidence_basis"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "identity": { "type": "object" },
+    "primary_content": { "type": "string" },
+    "tagline": { "type": "string" },
+    "listing_summary": { "type": "string" }
+  }
+}

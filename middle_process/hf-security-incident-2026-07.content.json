@@ -1,0 +1,186 @@
+{
+  "meta": {
+    "slug": "hf-security-incident-2026-07",
+    "title": "Hugging Face 内网被一套 AI Agent 打穿，回头查案时最强的商业模型却拒绝配合",
+    "dek": "17,000+ 条攻击动作，一个周末横向摸进多个内部集群；取证被护栏挡下，改用开放权重模型自托管才跑通。",
+    "category": "深度",
+    "article_type": "incident",
+    "source": {
+      "name": "Hugging Face Blog",
+      "title": "Security incident disclosure — July 2026",
+      "url": "https://huggingface.co/blog/security-incident-july-2026",
+      "date": "2026-07-16"
+    },
+    "read_minutes": 9,
+    "palette": { "bg": "#f5f3f0", "ink": "#211d19", "dim": "#6b6258", "accent": "#9a4a1f", "line": "#e6ddd2" }
+  },
+  "tldr": [
+    "Hugging Face 在 7 月 16 日发通报：对外提供服务的部分内部系统被入侵，整个入侵过程由一套自动运行的 AI Agent 系统端到端完成，防守方也主要靠自己的 AI 才跟上速度。",
+    "入口是一个恶意数据集，利用数据集处理环节的两条代码执行路径（远程代码加载器 + 配置模板注入）在处理机上跑起代码，再提权、收割云和集群凭证，用一个周末横向摸进多个内部集群。",
+    "被越权访问的是一部分内部数据集和若干服务凭证；公开模型、数据集、用户的在线小应用 Spaces 无篡改证据，容器镜像和已发布软件包核验干净；是否波及合作方与客户数据仍在评估，如受影响会直接联系。",
+    "取证先用商业接口上最强的几个模型分析日志，请求被安全护栏挡回——要提交的正是攻击者敲的真实命令和攻击代码；改用开放权重的 GLM 5.2 在自己机器上跑，才把 17,000 多条事件过完，攻击数据也没离开自己环境。",
+    "给防守方的建议：事故发生前就选定并验证好一个能在自己基础设施上跑的模型，别等出事那天现找。"
+  ],
+  "stance": "这份通报由当事方 Hugging Face 自己发布，影响范围是它自己评估的，且评估尚未完成。攻击方所用模型至今未知。本文插图均为本站据通报文字绘制，文末标注了哪些内容来自站外补充与本站推演。",
+  "sections": [
+    {
+      "eyebrow": "事故通报",
+      "h2": "这次入侵和以往有什么不一样",
+      "blocks": [
+        { "type": "lead", "text": "过去的入侵，背后总有个人在敲键盘。这一次不一样：从进门到横向移动，是一套自动运行的 AI Agent 系统端到端打完的，而 Hugging Face 能在几小时内把它拆解清楚，靠的也主要是自己这边的 AI。" },
+        { "type": "hook_big", "text": "攻击方留下 17,000 多条动作事件，散在一大堆用完即弃的临时机器里执行，联络线路还会自己搬家。这正是业界预警已久的「Agent 攻击者」场景第一次真实落地。" },
+        { "type": "calib", "ok": ["一部分内部数据集被越权访问", "若干服务使用的凭证被访问", "公开模型、数据集、Spaces 没有被改动的证据", "容器镜像和已发布的软件包核验干净"], "spec": ["合作方与客户数据是否受影响，评估仍在进行；如有波及会直接联系相关方", "攻击方的 Agent 用的是哪个大模型，至今未知"] }
+      ]
+    },
+    {
+      "eyebrow": "入口",
+      "h2": "门是从一个数据集打开的",
+      "blocks": [
+        { "type": "lead", "text": "AI 平台最独特的暴露面，就是数据处理管线——它每天都要读进大量陌生人上传的数据集。这次的入口正在这里。" },
+        { "type": "jx_two", "cards": [
+          { "head": "入口 A · 远程代码加载器", "paras": ["加载某个数据集时，会顺带执行数据集作者附带的一段代码。"], "sub": "代码是作者写的，加载动作是平台执行的，于是别人的代码就跑在了平台的处理机上。" },
+          { "head": "入口 B · 配置里的模板注入", "paras": ["数据集配置文件里本该只填数据的格子，被塞进了会在系统读取时被当成命令执行的内容。"], "sub": "相当于填表时在「姓名」栏里写了一句会被系统执行的话。通报只写了「配置里的模板注入」，未给更细机制。" }
+        ] },
+        { "type": "chain", "title": "从一个数据集到多个集群", "steps": [
+          { "head": "上传一个带毒的数据集", "desc": "走的是平台每天都在处理的正常投递流程，看不出异常。" },
+          { "head": "在处理它的机器上跑起代码", "desc": "利用上面两条代码执行路径，让自己的代码在处理机上执行。" },
+          { "head": "把权限抬到整台机器", "desc": "从一个处理任务的权限，提到节点级权限。" },
+          { "head": "收割云和集群凭证", "desc": "拿走机器上存着的云服务凭证和集群凭证——这些就是通往其他机器的钥匙。" },
+          { "head": "横向摸进多个内部集群", "desc": "拿着钥匙从一台机器摸到旁边一台，进了好几个内部集群（一个集群就是一批编成一组、跑同一类活儿的机器）。" }
+        ], "span": "从提权到横向进多个集群，全程发生在一个周末" }
+      ]
+    },
+    {
+      "eyebrow": "攻击方",
+      "h2": "打进来的是一套自动跑的 Agent 框架，不是一个人",
+      "blocks": [
+        { "type": "lead", "text": "这场入侵由一套自主 Agent 框架驱动，看上去像是搭在一个做安全研究用的 Agent 外壳（harness）上——底层用的是哪个大模型，至今未知。" },
+        { "type": "p", "text": "这里的 harness 值得解释一下：模型是发动机，harness 是底盘和方向盘。同一台发动机装进不同的车，跑出来的成绩可以天差地别。攻击方就是靠这套外壳，把大模型的能力编排成了成千上万次连续动作。" },
+        { "type": "figure_svg", "svg": "<svg viewBox=\"0 0 600 220\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"250\" y=\"14\" width=\"100\" height=\"30\" rx=\"6\" fill=\"none\" stroke=\"#9a4a1f\" stroke-width=\"2\"/><text x=\"300\" y=\"33\" font-size=\"12\" text-anchor=\"middle\" fill=\"#211d19\">Agent 框架</text><g stroke=\"#9a4a1f\" stroke-width=\"1.5\" fill=\"none\"><path d=\"M300 44 L120 90\"/><path d=\"M300 44 L240 90\"/><path d=\"M300 44 L360 90\"/><path d=\"M300 44 L480 90\"/></g><g fill=\"#f5f3f0\" stroke=\"#9a4a1f\" stroke-width=\"1.5\"><rect x=\"80\" y=\"90\" width=\"80\" height=\"26\" rx=\"5\"/><rect x=\"200\" y=\"90\" width=\"80\" height=\"26\" rx=\"5\"/><rect x=\"320\" y=\"90\" width=\"80\" height=\"26\" rx=\"5\"/><rect x=\"440\" y=\"90\" width=\"80\" height=\"26\" rx=\"5\"/></g><g font-size=\"10\" text-anchor=\"middle\" fill=\"#6b6258\"><text x=\"120\" y=\"107\">临时沙箱</text><text x=\"240\" y=\"107\">临时沙箱</text><text x=\"360\" y=\"107\">临时沙箱</text><text x=\"480\" y=\"107\">临时沙箱</text></g><text x=\"300\" y=\"150\" font-size=\"11\" text-anchor=\"middle\" fill=\"#6b6258\">用完即弃 · 上万次动作散在其中</text><rect x=\"210\" y=\"172\" width=\"180\" height=\"28\" rx=\"6\" fill=\"none\" stroke=\"#9a4a1f\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/><text x=\"300\" y=\"190\" font-size=\"11\" text-anchor=\"middle\" fill=\"#211d19\">C2 联络线：藏在公共服务、会自迁移</text></svg>", "cap": "本站示意图，据通报文字绘制：Agent 框架把动作散到大量用完即弃的临时沙箱里执行，指挥联络线（C2）藏在公共服务上并会自行搬家以躲避封堵。" }
+      ]
+    },
+    {
+      "eyebrow": "防守方",
+      "h2": "上万条动作是怎么在几小时内被理清的",
+      "blocks": [
+        { "type": "lead", "text": "这次入侵最先是被 AI 辅助的检测发现的：异常检测管线用基于大模型的分诊，在海量安全遥测里把真信号从日常噪声里分出来，正是这些信号的关联触发了告警。" },
+        { "type": "why", "html": "对手用机器速度发动了上万次动作，防守方若还靠人工逐条捋日志，节奏上必输。<b>AI 对 AI</b> 不是选择，是这场仗能不能跟上的前提。" },
+        { "type": "flow", "input": "17,000+ 条事件", "node": "LLM 分析 Agent", "outputs": ["重建时间线", "提取入侵痕迹", "梳理被碰的凭证", "剔除诱饵动作"] },
+        { "type": "p", "text": "要看懂上万条自动动作干了什么，Hugging Face 让 LLM 驱动的分析 Agent 跑完整份攻击动作日志（17,000 多条记录事件），把原本要几天的工作压到几小时，才跟上了对手的速度。" }
+      ]
+    },
+    {
+      "eyebrow": "不对称",
+      "h2": "取证时，最强的商业模型为什么反而拒绝配合",
+      "blocks": [
+        { "type": "lead", "text": "分析日志时，Hugging Face 先用了商业接口上的前沿模型。行不通——分析要提交大量真实攻击命令、漏洞载荷和 C2 痕迹，这些请求被厂商的安全护栏挡了回来，因为护栏分不清一个做取证的应急响应者和一个真正的攻击者。" },
+        { "type": "keypoint", "tag": "核心矛盾", "paras": ["取证和攻击，喂给模型的材料长得一模一样。护栏只看你提交的内容长什么样，看不出你交这东西是想干嘛。", "于是在最需要迅速理清上万条事件的时候，守规矩的一方被自己付费使用的工具挡在门外；而对面那套 Agent 无论用的是越狱的托管模型还是无限制的开放权重模型，都不受任何使用政策约束。守规矩的被规矩拦住，不守规矩的畅通无阻。"] },
+        { "type": "p", "text": "Hugging Face 改用开放权重的 GLM 5.2，在自己的基础设施上跑完了这次取证。这还带来第二个好处：攻击者数据和它引用到的凭证，一点都没离开自己的环境。" },
+        { "type": "p", "text": "他们明确说明，这不是反对在托管模型上设置安全护栏的论点，相关反馈也已经同步给了对应的厂商。" }
+      ]
+    },
+    {
+      "eyebrow": "处置与行动",
+      "h2": "Hugging Face 补了哪些洞，你该做什么",
+      "blocks": [
+        { "type": "did_list", "items": ["补掉根因漏洞：用于初始接入的那两条数据集代码执行路径已经关闭。", "清除攻击者在受影响集群里的据点，重建被攻陷的机器。", "吊销并轮换受影响的凭证和令牌，同时启动了一轮更大范围的预防性密钥轮换。", "在集群上加了额外的防护措施和更严格的准入控制。", "改进检测和告警，让高危信号在几分钟内叫醒值班响应者，任何一天、包括周末都一样。"] },
+        { "type": "p", "text": "此外，Hugging Face 正与外部网络安全取证专家合作调查此事、复核安全策略与流程，并已将本次事件报告给执法机构。" },
+        { "type": "action_list", "title": "Hugging Face 事故后的行动清单", "items": [
+          { "bold": "轮换 access token", "who": "普通用户", "text": "作为预防措施，把账号上的访问令牌重新生成一遍", "detail": "这是通报给社区的第一条建议" },
+          { "bold": "检查账号近期活动", "who": "普通用户", "text": "翻一遍账号最近的操作记录，确认没有自己不认识的动作" },
+          { "bold": "发现异常就报", "who": "普通用户", "text": "若认为自己可能受影响或要报告安全问题，发信到 security@huggingface.co" },
+          { "bold": "提前备好可自托管的模型", "who": "安全团队", "text": "事故发生前就选定并验证一个能在自己基础设施上跑的模型", "detail": "避免取证时被安全护栏卡住" },
+          { "bold": "取证数据不出门", "who": "安全团队", "text": "攻击者数据和它引用的凭证，不要提交到外部接口", "detail": "往外送一次就是一次新的暴露" }
+        ] },
+        { "type": "p", "text": "把这件事放大看：自动化的 AI 攻击工具已经不是理论。它拉低了发动一场广泛、耐心、多阶段攻击的成本，还以机器速度运转。防守一个在线平台，如今意味着把数据面和模型面当成一等攻击面来对待，并用 AI 在防守侧跟上节奏。" }
+      ]
+    }
+  ],
+  "board": {
+    "title": "黑客从「一个人熬夜敲键盘」，变成了「一套 AI 程序自动往下打」",
+    "dek": "而回头查案时，防守方发现最强的商业模型因为安全护栏反而用不了。",
+    "hint": "读完这页 ≈ 读完全文",
+    "sections": [
+      { "num": "01", "eyebrow": "守的是哪扇门", "blocks": [
+        { "type": "op_nocan", "ok": "平台原本防得住的：有人偷改公开的模型、数据集、在线小应用", "no": "平台没防住的：一个数据集在被处理时，把自己夹带的代码跑了起来", "cmt": "加载数据集时会顺手执行作者附带的代码，配置文件里本该只填数据的格子也能塞进一句被当命令执行的话（模板注入）。平台把用户传的文件当「待处理的内容」，没当「可能带毒的输入」。" }
+      ] },
+      { "num": "02", "eyebrow": "发生了什么", "blocks": [
+        { "type": "ba", "left": { "title": "以前的入侵", "lines": ["人工操作", "一台机器长期驻留", "联络地址固定", "动作几百次，累"] }, "right": { "title": "这次的入侵", "lines": ["AI Agent 全自动", "一堆临时机器，用完销毁", "联络线路藏公共服务、会搬家", "动作 17,000+ 次，不累"] } }
+      ] },
+      { "num": "03", "eyebrow": "核心机制一张图看懂", "blocks": [
+        { "type": "figure_svg", "svg": "<svg viewBox=\"0 0 600 210\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"288\" y=\"20\" width=\"24\" height=\"170\" rx=\"3\" fill=\"#9a4a1f\"/><text x=\"300\" y=\"12\" font-size=\"11\" text-anchor=\"middle\" fill=\"#6b6258\">安全护栏</text><g><text x=\"150\" y=\"60\" font-size=\"13\" text-anchor=\"middle\" fill=\"#211d19\" font-weight=\"700\">攻击方 Agent</text><path d=\"M60 95 H286\" stroke=\"#1a8f4a\" stroke-width=\"3\" marker-end=\"url(#ok)\"/><text x=\"150\" y=\"88\" font-size=\"11\" text-anchor=\"middle\" fill=\"#1a8f4a\">不受任何使用政策约束 · 畅通</text></g><g><text x=\"450\" y=\"60\" font-size=\"13\" text-anchor=\"middle\" fill=\"#211d19\" font-weight=\"700\">防守方取证</text><path d=\"M540 130 H316\" stroke=\"#c0392b\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><text x=\"450\" y=\"123\" font-size=\"11\" text-anchor=\"middle\" fill=\"#c0392b\">提交真实命令/攻击代码 · 被挡</text><text x=\"340\" y=\"152\" font-size=\"20\" fill=\"#c0392b\">✕</text></g><text x=\"300\" y=\"185\" font-size=\"11\" text-anchor=\"middle\" fill=\"#6b6258\">同一堵墙，只按「内容长什么样」判定，分不清救火还是放火</text><defs><marker id=\"ok\" markerWidth=\"8\" markerHeight=\"8\" refX=\"6\" refY=\"3\" orient=\"auto\"><path d=\"M0 0 L6 3 L0 6\" fill=\"#1a8f4a\"/></marker></defs></svg>", "cap": "本站示意图：护栏只看提交内容的形态，看不出意图。取证材料和攻击载荷长得一样，于是守规矩的防守方被自己付费的工具挡下，不守规矩的攻击方畅通无阻。" }
+      ] },
+      { "num": "04", "eyebrow": "效果", "blocks": [
+        { "type": "race", "lanes": [ { "label": "人工捋日志", "pct": 100, "value": "约 3 天" }, { "label": "分析 Agent 跑", "pct": 8, "value": "约 6 小时", "hot": true } ], "note": "通报只写了「原本要几天，压到几小时」，没给精确数。这里按 3 天（72 小时）对 6 小时估算，约 12 倍，条长按此比例画。快慢量级是 Hugging Face 自评的，外部无法复核。" },
+        { "type": "stats", "items": [ { "v": "17,000+", "l": "攻击者动作日志里记下的事件条数" }, { "v": "一个周末", "l": "从拿到机器权限到横向进多个内部集群" }, { "v": "0", "l": "公开模型、数据集、Spaces 中发现被改动的数量" } ] }
+      ] }
+    ],
+    "take": "自动化 AI 攻击已经落地：它以机器速度运转，还把<b>守规矩的一方</b>挡在了护栏外。防守的新前提是——把数据和模型面当成一等攻击面，并提前备好一个能自己掌控的模型。"
+  },
+  "comic": {
+    "cards": [
+      { "grids": [
+        { "cols": "1.7fr 1fr", "panels": [
+          { "texture": "tone", "cap": "全世界的模型和数据集，都堆在这一个平台上。", "svg": "<svg viewBox=\"0 0 200 100\" width=\"100%\" height=\"80\"><rect x=\"20\" y=\"30\" width=\"70\" height=\"52\" rx=\"6\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"4\"/><path d=\"M20 48 H90\" stroke=\"#1a1a1a\" stroke-width=\"4\"/><rect x=\"115\" y=\"42\" width=\"62\" height=\"40\" rx=\"6\" fill=\"#fff\" stroke=\"#1a1a1a\" stroke-width=\"4\"/><path d=\"M128 58 h36 M128 70 h22\" stroke=\"#1a1a1a\" stroke-width=\"4\"/></svg>", "bubble": "又一批陌生人传的数据集，收下。", "p": "平台每天干的活，就是把这些文件读进来、处理掉。" },
+          { "p": "几百万人<br>往上传，<br>往下载。", "dim": "来路不明的<br>文件，天天有。" }
+        ] },
+        { "cols": "1fr", "panels": [ { "black": true, "big": "当成「待处理的内容」", "p": "没当「可能带毒的输入」，门就是这么开的。" } ] }
+      ] },
+      { "grids": [
+        { "cols": "1fr 1.4fr", "panels": [
+          { "texture": "speed", "sfx": "唰", "p": "一个带毒的数据集混进来，代码在处理机上跑了起来。" },
+          { "texture": "focus", "cap": "然后是提权、抓钥匙、一台接一台。", "bubble": "拿到钥匙了，去隔壁。", "p": "一个周末，横向摸进好几个内部集群。" }
+        ] },
+        { "cols": "1fr", "panels": [ { "vert": "無人操作", "p": "全程没有人盯着——17,000 多条动作，是一套 AI 自己往下打的。" } ] }
+      ] },
+      { "grids": [
+        { "cols": "1.5fr 1fr", "panels": [
+          { "cap": "查案时，先请最强的商业模型来帮忙。", "bubble": "我是来救火的，帮我看看这些命令。", "bubble_type": "shout", "p": "可要交的材料，正是攻击者敲的真实命令和攻击代码。" },
+          { "black": true, "big": "拒绝", "p": "护栏分不清救火的和放火的，把请求挡了回来。" }
+        ] },
+        { "cols": "1fr", "panels": [ { "texture": "tone", "p": "只好改用能在自己机器上跑的开放权重模型，才把上万条日志过完——数据也没出门。" } ] }
+      ] },
+      { "grids": [
+        { "cols": "1fr", "panels": [ { "black": true, "big": "0", "p": "公开的模型、数据集、Spaces，没找到被改的。" } ] },
+        { "cols": "1fr", "panels": [ { "texture": "tone", "cap": "但这次的教训很清楚。", "p": "AI 攻击会以机器速度来。防守方得提前备好一个自己能掌控、不被护栏挡住的模型——别等出事那天现找。" } ] }
+      ], "end": true }
+    ]
+  },
+  "srcbox": {
+    "source_sub": "Hugging Face 官方博客",
+    "extended": [
+      { "label": "通报原文的 Markdown 版本", "url": "https://github.com/huggingface/blog/blob/main/security-incident-july-2026.md" }
+    ],
+    "notes": "全文插图（Agent 蜂群示意图、护栏不对称图、四格漫画）均由本站根据通报文字描述绘制，原通报没有配图。以下内容来自通报本身：所有事实、数字（17,000+ 条事件、一个周末、0 篡改）、五项处置、社区建议。以下为本站在原文口径上的处理，正文各自标注：一页纸里「人工约 3 天 vs Agent 约 6 小时」的具体条长，是本站按通报「原本要几天、压到几小时」以 72 小时对 6 小时估算得出，外部无法复核；「上万次动作」对应原文 many thousands，结合 17,000 条日志表述，动作数与日志事件是否一一对应通报未明确。攻击方所用模型通报明确表示未知，本文未做任何指认。站外取舍：本篇只解读通报本身，未引入 GTG-1002 上一起事件、Semgrep IDOR 模型基准等外部对照材料，也未展开 datasets 4.0.0 已移除脚本加载的库版本背景——这些属可选补料，如需可另查证后加入并在此标注。"
+  },
+  "facts_ledger": [
+    { "fact": "入侵由自主 AI Agent 端到端驱动，防守也靠 AI", "level": "L0", "certainty": "confirmed", "destination": "h1+tldr+hook", "keyphrase": "端到端" },
+    { "fact": "一部分内部数据集被越权访问", "qualifier": "a limited set", "level": "L0", "certainty": "confirmed", "destination": "calib ok+tldr", "keyphrase": "一部分内部数据集" },
+    { "fact": "若干服务凭证被访问", "qualifier": "several", "level": "L0", "certainty": "confirmed", "destination": "calib ok", "keyphrase": "若干服务" },
+    { "fact": "公开模型/数据集/Spaces 无篡改证据，供应链干净", "qualifier": "no evidence", "level": "L0", "certainty": "confirmed", "destination": "calib ok+stats0", "keyphrase": "没有被改动的证据" },
+    { "fact": "客户/合作方数据评估未完成", "level": "L0", "certainty": "unresolved", "destination": "calib spec+stance", "keyphrase": "评估仍在进行" },
+    { "fact": "如受影响会直接联系相关方", "level": "L0-B", "certainty": "confirmed", "destination": "calib spec+tldr", "keyphrase": "直接联系" },
+    { "fact": "两条代码执行路径：远程代码加载器+模板注入", "level": "L0", "certainty": "confirmed", "destination": "jx_two+chain", "keyphrase": "模板注入" },
+    { "fact": "提权→收割云和集群凭证→横向进多个集群", "level": "L0", "certainty": "confirmed", "destination": "chain", "keyphrase": "横向" },
+    { "fact": "一个周末完成横向移动", "level": "L0", "certainty": "confirmed", "destination": "chain span+stats+ba", "keyphrase": "一个周末" },
+    { "fact": "Agent 框架疑似安全研究 harness，所用 LLM 未知", "qualifier": "appearing / not known", "level": "L0", "certainty": "unresolved", "destination": "攻击方节+calib spec", "keyphrase": "至今未知" },
+    { "fact": "数千次动作×短生沙箱蜂群×自迁移 C2", "qualifier": "many thousands", "level": "L0", "certainty": "confirmed", "destination": "SVG+ba", "keyphrase": "17,000", "transform_note": "原文 many thousands，用 17,000 日志数表述并在 srcbox 标注对应关系，未放大为独立断言" },
+    { "fact": "业界预警已久的 agentic attacker 场景", "level": "L1", "certainty": "confirmed", "destination": "hook_big", "keyphrase": "第一次真实落地" },
+    { "fact": "17,000+ 条事件由 LLM 分析 Agent 重建，days→hours", "qualifier": "more than 17,000", "level": "L0", "certainty": "confirmed", "destination": "flow+race", "keyphrase": "17,000 多条" },
+    { "fact": "四项产出：时间线/痕迹/凭证/剔除诱饵", "level": "L0", "certainty": "confirmed", "destination": "flow", "keyphrase": "剔除诱饵" },
+    { "fact": "商业护栏拒绝取证请求", "level": "L0", "certainty": "confirmed", "destination": "不对称节+keypoint", "keyphrase": "挡了回来" },
+    { "fact": "改用开放权重 GLM 5.2 自托管，数据不出门", "level": "L0", "certainty": "confirmed", "destination": "不对称节+tldr", "keyphrase": "GLM 5.2" },
+    { "fact": "这不是反对护栏的论点，已反馈厂商", "level": "L0-B", "certainty": "confirmed", "destination": "不对称节末段", "keyphrase": "不是反对" },
+    { "fact": "攻击方或用越狱托管模型或无限制开放权重，无从知晓", "qualifier": "either way", "level": "L0", "certainty": "unresolved", "destination": "keypoint", "keyphrase": "不受任何使用政策约束" },
+    { "fact": "五项处置含分钟级全天候告警", "qualifier": "in minutes, any day", "level": "L0", "certainty": "confirmed", "destination": "did_list", "keyphrase": "几分钟内" },
+    { "fact": "外部取证专家+复核策略+报执法", "level": "L1", "certainty": "confirmed", "destination": "处置节一句", "keyphrase": "执法机构" },
+    { "fact": "社区建议：轮换 token/查活动/联系邮箱", "level": "L0", "certainty": "confirmed", "destination": "action_list", "keyphrase": "security@huggingface.co" },
+    { "fact": "防守建议：事前备好自托管模型", "level": "L0", "certainty": "confirmed", "destination": "tldr+action_list", "keyphrase": "别等出事那天现找" },
+    { "fact": "数据与模型面应视为一等攻击面", "level": "L0", "certainty": "confirmed", "destination": "处置节收尾+take", "keyphrase": "一等攻击面" },
+    { "fact": "致谢团队/致歉 disruption/security is never finished", "level": "L2", "destination": "dropped" }
+  ],
+  "verification": [
+    { "field": "发布日期", "sources": ["huggingface.co/blog 原文", "GitHub huggingface/blog 仓库", "TheHackerNews/Axios/Forbes 2026-07 报道"], "verdict": "2026-07-16，一手信源（官方博客+仓库）与多家第三方一致，确认" },
+    { "field": "外部事件引用（GTG-1002 等）", "sources": [], "verdict": "本篇未引入站外对照事件，仅用原文自述的『业界预警场景』，无需外部核验；如后续补充须走闭环" }
+  ]
+}

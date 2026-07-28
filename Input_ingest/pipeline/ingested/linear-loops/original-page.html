@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<base href="https://best.xiaohu.ai/article/linear-loops/">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>Linear 发布 Loops：用大白话写一条指令，让普通人也能玩转 Loop Engineering · 小互 · AI 解读站</title>
+<meta name="description" content="Business 和 Enterprise 套餐可用，按运行次数扣钱，一次 0.07 到 0.2 美元。">
+<meta property="og:title" content="Linear 发布 Loops：用大白话写一条指令，让普通人也能玩转 Loop Engineering · 小互 · AI 解读站">
+<meta property="og:description" content="Business 和 Enterprise 套餐可用，按运行次数扣钱，一次 0.07 到 0.2 美元。">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="小互 · AI 解读站">
+<meta property="og:image" content="https://best.xiaohu.ai/covers/linear-loops.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Linear 发布 Loops：用大白话写一条指令，让普通人也能玩转 Loop Engineering · 小互 · AI 解读站">
+<meta name="twitter:description" content="Business 和 Enterprise 套餐可用，按运行次数扣钱，一次 0.07 到 0.2 美元。">
+<meta name="twitter:image" content="https://best.xiaohu.ai/covers/linear-loops.png">
+<link rel="alternate" type="application/rss+xml" title="小互 · AI 解读站" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="小互 · Best Blog 播客" href="/podcast.xml">
+<link rel="canonical" href="https://best.xiaohu.ai/article/linear-loops/">
+<link rel="alternate" hreflang="zh-CN" href="https://best.xiaohu.ai/article/linear-loops/">
+<link rel="alternate" hreflang="en" href="https://best.xiaohu.ai/en/article/linear-loops/">
+<link rel="alternate" hreflang="ja" href="https://best.xiaohu.ai/ja/article/linear-loops/">
+<link rel="alternate" hreflang="x-default" href="https://best.xiaohu.ai/article/linear-loops/">
+
+
+<link rel="stylesheet" href="/assets/shell.css?v=fa2db013">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<!-- Cloudflare Web Analytics --><!-- End Cloudflare Web Analytics -->
+<!-- analytics -->
+</head>
+<body><div class="frame"><header class="site-header"><div class="frame"><div class="nav-inner">
+  <a class="brand" href="/index.html">
+    <span class="brand-mark">小互</span><span class="brand-dot"></span>
+    <span class="brand-sub mono"><span class="l1">Best Blog</span><span class="l2">AI 解读站</span></span>
+  </a>
+  <nav class="nav-links">
+    <a class="nav-link" href="/index.html">首页</a><a class="nav-link active" href="/jiedu/">解读</a><a class="nav-link" href="/podcast/">播客</a><a class="nav-link" href="/about/">关于</a><a class="nav-link" href="/membership/">会员</a><a class="nav-link" href="/subscribe/">社群</a><a class="nav-link" href="/submit/">投稿</a>
+  </nav>
+  <span class="nav-spacer"></span>
+  <span class="lang-switch" title="Language"><a class="ls on" href="/" hreflang="zh-CN">中</a><a class="ls" href="/en/" hreflang="en">EN</a><a class="ls" href="/ja/" hreflang="ja">日</a></span>
+  <a class="btn-search" href="/search/" title="搜索"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>搜索解读…</span></a>
+  <a class="icon-link" href="/subscribe/" title="社群"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg></a>
+  <a class="btn-admin" href="/_admin/" style="display:none;align-items:center;gap:4px;font-size:13px;font-weight:600;color:#df5130;border:1px solid #df5130;border-radius:999px;padding:5px 12px;text-decoration:none;white-space:nowrap">⚙ 后台</a>
+  <button class="btn-acct" id="btn-acct" type="button">登录</button>
+  <button class="btn-theme" data-theme-toggle title="切换主题"><span class="ico">☀️</span></button>
+  <button class="btn-menu" id="btn-menu" type="button" aria-expanded="false" aria-controls="mobile-menu" title="菜单">
+    <span class="ico-menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="ico-close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
+  </button>
+</div></div>
+<div class="mobile-menu" id="mobile-menu">
+  <nav class="nav-links"><a class="nav-link" href="/index.html">首页</a><a class="nav-link active" href="/jiedu/">解读</a><a class="nav-link" href="/podcast/">播客</a><a class="nav-link" href="/about/">关于</a><a class="nav-link" href="/membership/">会员</a><a class="nav-link" href="/subscribe/">社群</a><a class="nav-link" href="/submit/">投稿</a></nav>
+  <div class="mm-row"><span class="lang-switch" title="Language"><a class="ls on" href="/" hreflang="zh-CN">中</a><a class="ls" href="/en/" hreflang="en">EN</a><a class="ls" href="/ja/" hreflang="ja">日</a></span><a class="btn-search" href="/search/" title="搜索"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>搜索解读…</span></a><a class="icon-link" href="/subscribe/" title="社群"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg></a></div>
+  <a class="btn-admin" href="/_admin/" style="display:none;align-items:center;justify-content:center;gap:4px;font-size:14px;font-weight:600;color:#df5130;border:1px solid #df5130;border-radius:999px;padding:9px 14px;text-decoration:none;margin-top:8px">⚙ 后台管理</a>
+  <button class="btn-acct mm-acct" type="button">登录</button>
+</div>
+</header>
+<div class="lg-modal" id="lg-modal" hidden>
+  <div class="lgm-mask" id="lgm-mask"></div>
+  <div class="lgm-card">
+    <button class="lgm-x" id="lgm-x" type="button">✕</button>
+    <div class="lgm-kick">ACCOUNT</div>
+    <h2 id="lgm-h2">登录</h2>
+    <div class="lgm-tabs">
+      <button type="button" data-t="login" class="on">登录</button>
+      <button type="button" data-t="reg">注册（免费）</button>
+    </div>
+    <div class="lgm-perk" id="lgm-perk" style="display:none">✓ 免费账号就能用：收藏文章 · 阅读进度跨设备同步<br>✓ 以后购买会员，权益自动挂到这个账号上</div>
+    <div id="lgm-google" style="display:none">
+      <a class="wall-btn primary" id="lgm-gbtn" href="#" style="display:block;text-align:center">用 Google 账号登录</a>
+      <div class="lgm-or"><span>或用邮箱</span></div>
+    </div>
+    <form class="lgm-form" id="lgm-form">
+      <input type="email" id="lgm-email" placeholder="你的邮箱" required autocomplete="email">
+      <input type="password" id="lgm-pass" placeholder="密码" required autocomplete="current-password" minlength="8">
+      <button type="submit" class="wall-btn ghost" id="lgm-btn" style="width:100%">登录</button>
+    </form>
+    <div id="lgm-magic-wrap" style="margin-top:10px">
+      <button type="button" class="wall-btn ghost" id="lgm-magic" style="width:100%">邮箱收登录链接</button>
+      <div style="text-align:center;margin-top:8px;font-size:12px"><a href="#" id="lgm-forgot" style="color:var(--muted);font-weight:600">忘记密码？</a></div>
+    </div>
+    <div class="lgm-msg" id="lgm-msg"></div>
+    <div class="lgm-foot">
+      <a href="#" id="lgm-sw" data-to="reg">没有账号？免费注册 →</a><br>
+      <a href="/redeem/">有激活码？直接兑换登录 →</a>
+    </div>
+  </div>
+</div>
+<main>
+  <div class="art-crumb-bar"><div class="art-crumb mono">
+    <a href="/jiedu/">解读</a><span class="slash">/</span>
+    <a href="/jiedu/launch/">产品发布</a><span class="slash">/</span>
+    <span class="no">№ 1061</span>
+  </div></div>
+  <div class="art-trustwrap">
+    <div class="trust-bar">
+      <span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--verify)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><b>已核对</b></span>
+      <span class="div"></span>
+      <span class="lbl mono">来源</span><span class="src" style="cursor:default">Linear</span>
+      <span class="spacer"></span>
+      <span class="when mono">07-21 · 9 分钟</span>
+      <span class="stance">⚑ 产品发布</span>
+      <button class="fav-btn" id="fav-btn" type="button">☆ 收藏</button>
+    </div>
+    <div class="podcast-bar" data-podcast><button class="pb-play" type="button" aria-label="play"><svg class="pb-ic pb-ic-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><svg class="pb-ic pb-ic-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z"/></svg></button><div class="pb-body"><div class="pb-row1"><span class="pb-label">🎧 听播客版</span><button class="pb-rate mono" type="button" aria-label="playback speed">1×</button><span class="pb-time mono"><span class="pb-cur">0:00</span> / <span class="pb-dur">--:--</span></span></div><div class="pb-track"><div class="pb-fill"></div></div></div><audio class="pb-audio" preload="metadata" src="https://pic.xiaohu.ai/jiedu-podcasts/linear-loops.mp3"></audio></div>
+    <div class="md-export" data-md-export>
+      <div class="md-export-row">
+        <button type="button" class="md-export-btn" data-md-act="copy">⧉ 复制 Markdown</button>
+        <button type="button" class="md-export-btn" data-md-act="dl">⬇ 下载 .md</button>
+        <span class="md-export-badge">会员专享</span>
+      </div>
+      <div class="md-export-hint mono">全文 Markdown，可粘进 Obsidian / Notion</div>
+    </div>
+    <div class="body-divider"><span class="mono">↓ 以下为文章正文 · 每篇配色字体各不相同</span></div>
+  </div>
+
+  <div class="article-canvas-wrap"><article class="article-body"><style>
+/* ══ 漫画 tab（comic.py 生成，勿手改；改样式改 scripts/comic.py）══ */
+#body-linear-loops #op-comic{background:#efefec}
+#body-linear-loops #op-comic .cm-wrap{max-width:660px;margin:0 auto;padding:38px 18px 64px;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;color:#1a1a1a}
+#body-linear-loops #op-comic .cm-card{background:#fff;border:3px solid #1a1a1a;box-shadow:5px 5px 0 rgba(26,26,26,.18);margin:0 0 40px;padding:10px;position:relative}
+#body-linear-loops #op-comic .cm-no{position:absolute;top:-15px;right:16px;background:#1a1a1a;color:#fff;font:700 11.5px/1 ui-monospace,monospace;letter-spacing:.12em;padding:5px 11px;z-index:3}
+#body-linear-loops #op-comic .cm-grid{display:grid;gap:9px}
+#body-linear-loops #op-comic .cm-grid+.cm-grid{margin-top:9px}
+#body-linear-loops #op-comic .cm-panel{border:3px solid #1a1a1a;background:#fff;position:relative;overflow:hidden;padding:18px 20px;min-width:0}
+#body-linear-loops #op-comic .cm-cap{display:inline-block;background:#fff;border:2.5px solid #1a1a1a;padding:6px 12px;font-size:13.5px;line-height:1.65;font-weight:700;margin:0 0 12px;position:relative;z-index:2}
+#body-linear-loops #op-comic .cm-p{font-size:15px;line-height:1.9;margin:8px 0;position:relative;z-index:2}
+#body-linear-loops #op-comic p{color:#1a1a1a}
+#body-linear-loops #op-comic .cm-black p,#body-linear-loops #op-comic .cm-black li,#body-linear-loops #op-comic .cm-black .cm-big{color:#fff}
+#body-linear-loops #op-comic .cm-bubble{background:#fff;border:2.5px solid #1a1a1a;border-radius:18px;padding:12px 16px;font-weight:700;font-size:15.5px;line-height:1.7;position:relative;z-index:2;margin:10px 0;color:#1a1a1a}
+#body-linear-loops #op-comic .cm-bubble::after{content:"";position:absolute;bottom:-14px;left:34px;border:7px solid transparent;border-top-color:#1a1a1a}
+#body-linear-loops #op-comic .cm-thought{border-radius:50% 50% 50% 50%/42% 42% 58% 58%}
+#body-linear-loops #op-comic .cm-thought::after{width:9px;height:9px;border-radius:50%;background:#1a1a1a;border:none;bottom:-16px}
+#body-linear-loops #op-comic .cm-shout{clip-path:polygon(0% 20%,5% 0%,15% 15%,25% 0%,35% 10%,50% 0%,65% 10%,75% 0%,85% 15%,95% 0%,100% 20%,95% 35%,100% 50%,95% 65%,100% 80%,95% 100%,85% 85%,75% 100%,65% 90%,50% 100%,35% 90%,25% 100%,15% 85%,5% 100%,0% 80%,5% 65%,0% 50%,5% 35%);border:none;border-radius:0;padding:20px 30px;background:#1a1a1a;color:#fff;font-size:17px}
+#body-linear-loops #op-comic .cm-shout::after{display:none}
+#body-linear-loops #op-comic .cm-black{background:#1a1a1a;color:#fff}
+#body-linear-loops #op-comic .cm-black .cm-cap{background:#1a1a1a;color:#fff;border-color:#fff}
+#body-linear-loops #op-comic .cm-sfx{font-weight:900;font-size:64px;line-height:1;transform:rotate(-8deg) skewX(-5deg);letter-spacing:-3px;text-shadow:3px 3px 0 #d0d0d0;display:inline-block;position:relative;z-index:2;color:#1a1a1a}
+#body-linear-loops #op-comic .cm-focus::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(#1a1a1a 0deg .5deg,transparent .5deg 5deg) center/100% 100%;opacity:.06;pointer-events:none}
+#body-linear-loops #op-comic .cm-speed::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(90deg,transparent,transparent 4px,#1a1a1a 4px,#1a1a1a 4.5px);opacity:.07;pointer-events:none}
+#body-linear-loops #op-comic .cm-tone::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;background-image:radial-gradient(circle,#1a1a1a 1px,transparent 1px);background-size:5px 5px;opacity:.14;pointer-events:none}
+#body-linear-loops #op-comic .cm-vert{writing-mode:vertical-rl;font-weight:900;font-size:22px;letter-spacing:.1em;line-height:1.5}
+html[lang="en"] #body-linear-loops #op-comic .cm-vert{writing-mode:horizontal-tb;font-size:17px;letter-spacing:.02em}
+#body-linear-loops #op-comic .cm-big{font-weight:900;font-size:26px;line-height:1.5;position:relative;z-index:2;color:#1a1a1a}
+#body-linear-loops #op-comic .cm-dim{font-size:12.5px;color:#555;line-height:1.7}
+#body-linear-loops #op-comic .cm-end{position:absolute;bottom:14px;right:14px;background:#1a1a1a;color:#fff;font:700 13px/1 "PingFang SC",serif;padding:6px 9px;z-index:3}
+#body-linear-loops #op-comic .cm-wall{margin:0;padding:0}
+#body-linear-loops #op-comic .cm-wall li{font-weight:700;font-size:15.5px;line-height:2;list-style:none;padding-left:0}
+#body-linear-loops #op-comic svg{display:block}
+@media(max-width:560px){#body-linear-loops #op-comic .cm-grid{grid-template-columns:1fr!important}#body-linear-loops #op-comic .cm-sfx{font-size:44px}#body-linear-loops #op-comic .cm-big{font-size:21px}}
+</style>
+<style>
+/* ══ 一页纸脚手架（onepager.py 生成，勿手改；改样式改 scripts/onepager.py）══ */
+#body-linear-loops .op-switchbar{position:sticky;top:0;z-index:45;transition:top .28s cubic-bezier(.4,0,.2,1);display:flex;justify-content:center;padding:14px 12px 12px;background:color-mix(in srgb,var(--p-bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--p-line) 60%,transparent)}
+#body-linear-loops .op-switch{display:inline-flex;border:1px solid var(--p-line);border-radius:9px;overflow:hidden;background:#fff}
+#body-linear-loops .op-seg{appearance:none;border:0;background:none;cursor:pointer;font-family:"Space Grotesk","PingFang SC",monospace;font-size:13px;letter-spacing:.03em;color:var(--p-dim);padding:9px 22px;line-height:1;transition:background .2s ease,color .2s ease;border-left:1px solid var(--p-line)}
+#body-linear-loops .op-seg:first-child{border-left:0}
+#body-linear-loops .op-seg.is-on{background:var(--p-accent);color:#fff}
+#body-linear-loops .op-seg:not(.is-on):hover{background:color-mix(in srgb,var(--p-accent) 7%,transparent);color:var(--p-ink)}
+#body-linear-loops .op-view[hidden]{display:none}
+#body-linear-loops .op-view.op-in{animation:opIn .32s ease both}
+#body-linear-loops .op-view.op-out{animation:opOut .16s ease both}
+@keyframes opIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes opOut{from{opacity:1}to{opacity:0}}
+@media(prefers-reduced-motion:reduce){#body-linear-loops .op-view.op-in,#body-linear-loops .op-view.op-out{animation:none}}
+/* ── 一页纸组件套件 ── */
+#body-linear-loops #op-board .inner{max-width:680px;margin:0 auto;padding:46px 24px 64px}
+#body-linear-loops #op-board .kick{font-family:"Space Grotesk",ui-monospace,monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--p-accent);margin-bottom:18px}
+#body-linear-loops #op-board h1{font-size:30px;line-height:1.35;font-weight:800;letter-spacing:-.01em;margin:0 0 14px;color:var(--p-ink)}
+#body-linear-loops #op-board .dek{font-size:16px;line-height:1.7;font-style:italic;color:var(--p-dim);margin:0 0 14px}
+#body-linear-loops #op-board .op-hint{font-family:"Space Grotesk","PingFang SC",monospace;font-size:12.5px;color:var(--p-dim);margin:0 0 26px}
+#body-linear-loops #op-board p{font-size:16.5px;line-height:1.9;color:var(--p-ink);margin:14px 0}
+#body-linear-loops #op-board .lead{font-size:17.5px;line-height:1.85}
+#body-linear-loops #op-board ul{margin:14px 0;padding-left:0;list-style:none}
+#body-linear-loops #op-board ul li{font-size:15.5px;line-height:1.8;padding-left:22px;position:relative;margin-bottom:10px}
+#body-linear-loops #op-board ul li::before{content:"▸";position:absolute;left:2px;color:var(--p-accent)}
+#body-linear-loops #op-board .sec{margin:44px 0 0;padding-top:30px;border-top:1px solid var(--p-line)}
+#body-linear-loops #op-board .sec.first{border-top:0;padding-top:0;margin-top:6px}
+#body-linear-loops #op-board .eyebrow{font-family:"Space Grotesk",monospace;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--p-accent);display:flex;align-items:center;gap:9px;margin-bottom:12px}
+#body-linear-loops #op-board .eyebrow .n{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:var(--p-accent);color:#fff;font-size:11px;flex-shrink:0}
+#body-linear-loops #op-board .op-nocan{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:13px;line-height:2.1;background:#fff;border:1px solid var(--p-line);border-radius:12px;padding:14px 18px;margin:18px 0;word-break:break-all}
+#body-linear-loops #op-board .op-nocan .ok{color:#2f7d57}
+#body-linear-loops #op-board .op-nocan .no{color:#b3543f}
+#body-linear-loops #op-board .op-nocan .cmt{font-family:-apple-system,"PingFang SC",sans-serif;color:var(--p-dim);font-size:12.5px}
+#body-linear-loops #op-board .ba{display:flex;gap:0;margin:22px 0;border:1px solid var(--p-line);border-radius:12px;overflow:hidden;background:#fff}
+#body-linear-loops #op-board .ba .side{flex:1;padding:16px 18px;min-width:0}
+#body-linear-loops #op-board .ba .side.now{background:color-mix(in srgb,var(--p-accent) 12%,transparent)}
+#body-linear-loops #op-board .ba .side+.side{border-left:1px solid var(--p-line)}
+#body-linear-loops #op-board .ba .t{font-family:"Space Grotesk",monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--p-dim);margin-bottom:9px}
+#body-linear-loops #op-board .ba .side p{margin:0 0 8px;font-size:14px;line-height:1.7}
+#body-linear-loops #op-board .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;line-height:1.7;word-break:break-word}
+#body-linear-loops #op-board .jx-fig{margin:24px 0;border:1px solid var(--p-line);border-radius:14px;padding:20px 18px 8px;background:#fff}
+#body-linear-loops #op-board .jx-fig svg{width:100%;height:auto;display:block}
+#body-linear-loops #op-board .jx-fig-cap{font-family:"Space Grotesk","PingFang SC",monospace;font-size:12.5px;color:var(--p-dim);line-height:1.65;padding:12px 4px 4px;border-top:1px solid var(--p-line);margin-top:12px}
+#body-linear-loops #op-board .stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:22px 0}
+#body-linear-loops #op-board .stat{border:1px solid var(--p-line);border-radius:12px;padding:16px 18px;background:color-mix(in srgb,var(--p-accent) 4%,transparent)}
+#body-linear-loops #op-board .stat .v{font-family:"Space Grotesk",monospace;font-size:24px;font-weight:700;color:var(--p-accent);line-height:1.1}
+#body-linear-loops #op-board .stat .l{font-size:12.5px;color:var(--p-dim);margin-top:7px;line-height:1.5}
+#body-linear-loops #op-board .op-race{background:#fff;border:1px solid var(--p-line);border-radius:14px;padding:20px 22px 14px;margin:20px 0 22px}
+#body-linear-loops #op-board .op-lane{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+#body-linear-loops #op-board .op-lane .lane-l{flex:0 0 148px;text-align:right;font-size:13.5px;color:var(--p-ink);font-family:-apple-system,"PingFang SC",sans-serif}
+#body-linear-loops #op-board .op-lane .lane-track{flex:1;display:flex;align-items:center;gap:9px;min-width:0}
+#body-linear-loops #op-board .op-lane .lane-bar{height:18px;border-radius:9px;transform-origin:left center;animation:opRace 1s cubic-bezier(.22,.61,.36,1) both}
+#body-linear-loops #op-board .op-lane .lane-bar.b1{width:72%;background:#b3543f}
+#body-linear-loops #op-board .op-lane .lane-bar.b2{width:10%;background:color-mix(in srgb,var(--p-accent) 55%,#fff)}
+#body-linear-loops #op-board .op-lane .lane-bar.b3{width:3.5%;background:var(--p-accent)}
+#body-linear-loops #op-board .op-lane .lane-v{font-family:"Space Grotesk",ui-monospace,monospace;font-size:14px;font-weight:700;color:var(--p-ink);white-space:nowrap}
+#body-linear-loops #op-board .op-lane .lane-v.hot{color:var(--p-accent)}
+@keyframes opRace{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+#body-linear-loops #op-board .op-race-note{font-family:"Space Grotesk","PingFang SC",monospace;font-size:12px;color:var(--p-dim);line-height:1.7;border-top:1px solid var(--p-line);padding-top:10px;margin-top:4px}
+#body-linear-loops #op-board .why{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--p-accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--p-accent) 26%,transparent);border-radius:12px;padding:16px 18px;margin:18px 0}
+#body-linear-loops #op-board .why .ic{font-size:18px;line-height:1.4}
+#body-linear-loops #op-board .why b{color:var(--p-accent)}
+#body-linear-loops #op-board .why div{font-size:15px;line-height:1.8}
+#body-linear-loops #op-board .keypoint{background:color-mix(in srgb,var(--p-accent) 6%,transparent);border:1px solid color-mix(in srgb,var(--p-accent) 22%,transparent);border-radius:14px;padding:20px 22px;margin:30px 0 0}
+#body-linear-loops #op-board .op-take{font-size:16.5px;line-height:1.9}
+#body-linear-loops #op-board .op-take b{color:var(--p-accent)}
+@media(max-width:560px){
+  #body-linear-loops #op-board .stats{grid-template-columns:1fr}
+  #body-linear-loops #op-board .op-lane{flex-direction:column;align-items:flex-start;gap:5px}
+  #body-linear-loops #op-board .op-lane .lane-l{flex:none;text-align:left}
+  #body-linear-loops #op-board .op-lane .lane-track{width:100%}
+  #body-linear-loops #op-board .ba{flex-direction:column}
+  #body-linear-loops #op-board .ba .side+.side{border-left:0;border-top:1px solid var(--p-line)}
+}
+</style>
+<style>
+#body-linear-loops{--p-bg:#f6f7fa;--p-ink:#1b1c24;--p-dim:#62647a;--p-accent:#4b53c4;--p-line:#e2e4ee;background:var(--p-bg);color:var(--p-ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Helvetica,sans-serif}
+#body-linear-loops .inner{max-width:680px;margin:0 auto;padding:54px 24px}
+#body-linear-loops p{font-size:17px;line-height:1.95;color:var(--p-ink);margin:14px 0}
+#body-linear-loops .kick{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--p-accent);margin:0 0 14px}
+#body-linear-loops h1{font-size:33px;font-weight:800;line-height:1.32;letter-spacing:-.015em;color:var(--p-ink);margin:0 0 14px}
+#body-linear-loops .dek{font-size:17px;line-height:1.7;color:var(--p-dim);font-style:italic;margin:0 0 30px;padding:0}
+#body-linear-loops code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:.9em;background:color-mix(in srgb,var(--p-accent) 9%,transparent);border-radius:5px;padding:1px 5px}
+/* ── 速览 list ── */
+#body-linear-loops .tldr{background:color-mix(in srgb,var(--p-accent) 7%,transparent);border:1px solid color-mix(in srgb,var(--p-accent) 28%,transparent);border-radius:12px;padding:18px 22px;margin:0 0 30px}
+#body-linear-loops .tldr .h{font-family:"Space Grotesk",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--p-accent);margin-bottom:12px}
+#body-linear-loops .tldr ul{list-style:none;margin:0;padding:0}
+#body-linear-loops .tldr li{font-size:15px;line-height:1.7;padding-left:22px;position:relative;margin-bottom:9px;color:var(--p-ink)}
+#body-linear-loops .tldr li::before{content:"→";position:absolute;left:0;color:var(--p-accent);font-family:"Space Grotesk",monospace}
+/* ── 立场提示 ── */
+#body-linear-loops .stance{display:flex;gap:9px;align-items:flex-start;font-family:"Space Grotesk",monospace;font-size:12.5px;line-height:1.6;color:var(--p-accent);background:color-mix(in srgb,var(--p-accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--p-accent) 32%,transparent);border-radius:10px;padding:12px 14px;margin-bottom:34px}
+/* ── 章节层次 ── */
+#body-linear-loops h2{font-family:inherit;font-size:25px;font-weight:800;line-height:1.35;margin:0 0 6px;color:var(--p-ink);letter-spacing:-.01em}
+#body-linear-loops h3{font-size:18px;font-weight:700;margin:26px 0 10px;color:var(--p-ink)}
+#body-linear-loops .sec{margin:48px 0 0;padding-top:32px;border-top:1px solid var(--p-line)}
+#body-linear-loops .sec.first{border-top:0;padding-top:0;margin-top:8px}
+#body-linear-loops .eyebrow{font-family:"Space Grotesk",monospace;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--p-accent);display:flex;align-items:center;gap:9px;margin-bottom:12px}
+#body-linear-loops .lead{font-size:18.5px;line-height:1.85;color:var(--p-ink);margin:12px 0}
+#body-linear-loops .hook .big{font-size:21px;line-height:1.7;color:var(--p-ink);font-weight:600;margin:6px 0 14px}
+#body-linear-loops .why{display:flex;gap:12px;align-items:flex-start;background:color-mix(in srgb,var(--p-accent) 9%,transparent);border:1px solid color-mix(in srgb,var(--p-accent) 26%,transparent);border-radius:12px;padding:16px 18px;margin:22px 0;font-size:15.5px;line-height:1.75}
+#body-linear-loops .why .ic{font-size:19px;line-height:1.3}
+#body-linear-loops .why b{color:var(--p-accent)}
+/* ── 重点强调块 ── */
+#body-linear-loops .keypoint{background:color-mix(in srgb,var(--p-accent) 6%,transparent);border:1px solid color-mix(in srgb,var(--p-accent) 22%,transparent);border-radius:14px;padding:22px 24px;margin:26px 0}
+#body-linear-loops .keypoint .tag{display:inline-block;font-family:"Space Grotesk",monospace;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--p-accent);border-radius:5px;padding:3px 9px;margin-bottom:12px}
+#body-linear-loops .keypoint p{margin:8px 0 0;font-size:16px}
+/* ── 可复制原文块 ── */
+#body-linear-loops .snippet{margin:20px 0;border:1px solid #d9dbe4;border-radius:12px;background:#f0f1f4;overflow:hidden}
+#body-linear-loops .snippet .lbl{font-family:"Space Grotesk",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#4a4d5c;padding:10px 16px;border-bottom:1px solid #d9dbe4;background:#e7e9ee}
+#body-linear-loops .snippet pre{margin:0;padding:15px 18px;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;line-height:1.72;color:var(--p-ink);white-space:pre-wrap;word-break:break-word;overflow-x:auto;background:#fbfbfd}
+#body-linear-loops .snippet pre::before{content:"原文";display:block;font-family:"Space Grotesk",monospace;font-size:10px;letter-spacing:.14em;color:#8c8fa0;margin-bottom:9px}
+#body-linear-loops .snippet .tr{font-size:14.5px;line-height:1.8;color:#3d404e;padding:13px 18px;border-bottom:2px solid #d9dbe4;background:#f0f1f4}
+#body-linear-loops .snippet .tr::before{content:"中文";display:block;font-family:"Space Grotesk",monospace;font-size:10px;letter-spacing:.14em;color:#8c8fa0;margin-bottom:7px}
+/* ── 数字网格 ── */
+#body-linear-loops .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+#body-linear-loops .stat{border:1px solid var(--p-line);border-radius:12px;padding:16px 18px;background:color-mix(in srgb,var(--p-accent) 4%,transparent)}
+#body-linear-loops .stat .v{font-family:"Space Grotesk",monospace;font-size:26px;font-weight:700;color:var(--p-accent);line-height:1.1}
+#body-linear-loops .stat .l{font-size:13px;color:var(--p-dim);margin-top:7px;line-height:1.55}
+/* ── 前后对比 ── */
+#body-linear-loops .ba{display:flex;gap:0;margin:30px 0;border:1px solid var(--p-line);border-radius:12px;overflow:hidden;background:#fff}
+#body-linear-loops .ba .side{flex:1;padding:18px 20px}
+#body-linear-loops .ba .side.now{background:color-mix(in srgb,var(--p-accent) 10%,transparent)}
+#body-linear-loops .ba .side+.side{border-left:1px solid var(--p-line)}
+#body-linear-loops .ba .t{font-family:"Space Grotesk",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--p-dim);margin-bottom:10px}
+#body-linear-loops .ba ul{margin:0;padding-left:18px}
+#body-linear-loops .ba li{font-size:14.5px;line-height:1.7;margin-bottom:9px;color:var(--p-ink)}
+/* ── 招牌循环图 ── */
+#body-linear-loops .jx-loop{margin:32px 0;border:1px solid var(--p-line);border-radius:16px;background:#fff;padding:14px 10px 6px}
+#body-linear-loops .jx-loop svg{display:block;width:100%;height:auto}
+#body-linear-loops .jx-loop .cap{font-family:"Space Grotesk",monospace;font-size:11.5px;color:var(--p-dim);text-align:center;padding:6px 14px 10px;line-height:1.6}
+#body-linear-loops .jx-spin{transform-box:view-box;transform-origin:340px 172px;animation:jxspin 18s linear infinite}
+@keyframes jxspin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+/* ── 四件构成 ── */
+#body-linear-loops .jx-parts{margin:28px 0;border:1px solid var(--p-line);border-radius:14px;overflow:hidden;background:#fff}
+#body-linear-loops .jx-parts .pt{display:flex;gap:16px;padding:16px 20px;border-bottom:1px solid var(--p-line)}
+#body-linear-loops .jx-parts .pt:last-child{border-bottom:0}
+#body-linear-loops .jx-parts .pk{flex:0 0 92px;font-family:"Space Grotesk",monospace;font-size:13px;font-weight:700;color:var(--p-accent);padding-top:2px}
+#body-linear-loops .jx-parts .pv{flex:1;font-size:15px;line-height:1.75;color:var(--p-ink)}
+/* ── 权限清单 ── */
+#body-linear-loops .jx-perm{margin:28px 0;display:grid;gap:12px}
+#body-linear-loops .jx-perm .pm{border:1px solid var(--p-line);border-radius:12px;padding:16px 18px;background:#fff}
+#body-linear-loops .jx-perm .pm.warn{border-color:color-mix(in srgb,var(--p-accent) 45%,transparent);background:color-mix(in srgb,var(--p-accent) 6%,transparent)}
+#body-linear-loops .jx-perm .pn{font-size:15.5px;font-weight:700;color:var(--p-ink);margin-bottom:6px}
+#body-linear-loops .jx-perm .pd{font-size:14.5px;line-height:1.75;color:var(--p-ink);margin:0}
+#body-linear-loops .jx-perm .pw{font-size:13.5px;line-height:1.7;color:var(--p-accent);margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--p-line)}
+/* ── 用法卡 ── */
+#body-linear-loops .jx-use{margin:26px 0;display:grid;gap:12px}
+#body-linear-loops .jx-use .uc{border:1px solid var(--p-line);border-radius:12px;padding:16px 18px;background:#fff}
+#body-linear-loops .jx-use .un{font-family:"Space Grotesk",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--p-accent);margin-bottom:7px}
+#body-linear-loops .jx-use .ud{font-size:15px;line-height:1.75;margin:0;color:var(--p-ink)}
+/* ── 站内相关 ── */
+#body-linear-loops .xcard{display:block;margin:26px 0;border:1px solid var(--p-line);border-radius:12px;padding:16px 20px;background:color-mix(in srgb,var(--p-accent) 5%,transparent);text-decoration:none!important}
+#body-linear-loops .xcard:hover{border-color:var(--p-accent)}
+#body-linear-loops .xcard .tag{font-family:"Space Grotesk",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--p-accent);margin-bottom:6px}
+#body-linear-loops .xcard .tt{font-size:16px;font-weight:700;color:var(--p-ink);line-height:1.5}
+#body-linear-loops .xcard .dd{font-size:13.5px;color:var(--p-dim);margin-top:5px;line-height:1.6}
+/* ── 真实图片 ── */
+#body-linear-loops .photo-block{margin:30px 0;border-radius:14px;overflow:hidden;border:1px solid var(--p-line)}
+#body-linear-loops .photo-block img{width:100%;display:block}
+#body-linear-loops .photo-cap{font-family:"Space Grotesk",monospace;font-size:11.5px;color:var(--p-dim);padding:11px 16px;background:color-mix(in srgb,var(--p-accent) 4%,transparent);border-top:1px solid var(--p-line);line-height:1.65}
+/* ── 引用 ── */
+#body-linear-loops blockquote{font-size:17px;line-height:1.8;font-style:italic;color:var(--p-dim);margin:34px 0 0;padding:4px 0 4px 20px;border-left:3px solid var(--p-line)}
+#body-linear-loops blockquote cite{display:block;font-style:normal;font-family:"Space Grotesk",monospace;font-size:12px;color:var(--p-dim);margin-top:8px}
+@media (max-width:560px){
+  #body-linear-loops h1{font-size:26px}
+  #body-linear-loops h2{font-size:21px}
+  #body-linear-loops .inner{padding:38px 18px}
+  #body-linear-loops .stats{grid-template-columns:1fr}
+  #body-linear-loops .ba{flex-direction:column}
+  #body-linear-loops .ba .side+.side{border-left:0;border-top:1px solid var(--p-line)}
+  #body-linear-loops .jx-parts .pt{flex-direction:column;gap:5px}
+  #body-linear-loops .jx-parts .pk{flex:none}
+}
+@media (prefers-reduced-motion:reduce){#body-linear-loops *{animation:none!important;transition:none!important}}
+</style>
+
+<div id="body-linear-loops">
+<div class="op-switchbar" role="tablist">
+  <div class="op-switch">
+    <button class="op-seg is-on" data-v="article">正文</button>
+    <button class="op-seg" data-v="board">一页纸</button>
+    <button class="op-seg" data-v="comic">秒懂漫画</button>
+  </div>
+</div>
+
+<div class="op-view" id="op-article"><div class="inner">
+
+<div class="kick">产品发布 · 小互解读</div>
+
+<h1>Linear 发布 Loops：用大白话写一条指令，让普通人也能玩转 Loop Engineering</h1>
+
+<p class="dek"><em>Business 和 Enterprise 套餐可用，按运行次数扣钱，一次 0.07 到 0.2 美元。</em></p>
+
+<div class="tldr">
+  <div class="h">一分钟速览</div>
+  <ul>
+    <li>loop engineering 今年 6 月在开发者圈火起来，但用它的基本是开发者：产品团队那些要人盯着的重复活，工程师逐条读 bug 报告、项目经理通知范围变动、市场跟着改发布排期，还得人干。</li>
+    <li>Linear 7 月 20 日上线 Loops：用大白话描述一件事，选定时或者事件触发，Linear Agent 就在整个工作区里反复跑这件事。</li>
+    <li>每次跑，它重新读一遍指令再决定这次该做什么，能调 Linear 里的 issue（工单条目）、项目、文档，也能调接进来的代码库、挂上的外部工具，还有这个 loop 之前几次运行的结果。</li>
+    <li>权限是一排单独的开关：网页搜索、看代码库、开编码会话写代码、往外部同步的线程里发言，逐个开。开了网页搜索，工作区内容就可能被送到外部服务；从 Slack 消息、邮件这类 Linear 之外建出来的 issue，默认不会触发 loop。</li>
+    <li>按次计费：不开编码会话的一次运行 0.07 到 0.2 美元，一旦它决定动手改代码，一次编码会话修个小 bug 要 3 到 5 美元。Business 和 Enterprise 套餐可用，现送每席位 20 美元促销额度、8 月 20 日到期。</li>
+  </ul>
+</div>
+
+<div class="stance"><span>⚑</span><span>这是 Linear 自家的产品发布页。本文另查了 Linear 官方 Loops 文档和 Addy Osmani 的 loop engineering 长文补资料，正文里的产品界面图有四张来自官方文档，出处在文末。</span></div>
+
+<div class="sec first hook">
+  <div class="eyebrow">发布</div>
+  <h2>Linear 上线了 Loops</h2>
+  <p class="lead">Linear 在 7 月 20 日上线了 Loops，让 Linear Agent（Linear 自家那个能在你工作区里动手干活的 AI）按定时或者事件反复跑一件事。</p>
+  <div class="big">你用大白话把一件想让它反复做的事描述清楚，再选一个触发方式：到点跑，或者某条 issue（Linear 里的工单条目）被建出来、被改动并且符合你设的条件时跑。它就在整个工作区里跑下去，每次跑之前重新读一遍你的指令，自己决定这一次该做什么。</div>
+  <div class="why"><span class="ic">◆</span><span><b>为什么值得看：</b>这种定时和事件触发的 Agent 循环，此前主要长在 Claude Code、Codex 这类给个人开发者用的编程工具里，围着一个人手上的活转。Loops 把同一套东西挪到了团队层面：一个 loop 属于某个团队或者整个工作区，有访问权的人都能翻它的指令、配置，以及它每一次运行做了什么。</span></div>
+
+  <div class="photo-block">
+    <img loading="lazy" src="/media/linear-loops/6902521b8d5f52eaa4f8cbc3ac9c98d547b3a27a-8666f673.png" alt="Linear 侧边栏里新增的 Loops 入口">
+    <div class="photo-cap">侧边栏顶层导航里多了 Loops 入口，空状态页面上可以直接新建。页面上的一句自述：让 Linear 在 issue 满足一组条件时自动动手，用来减少人工分派、让活别停在那儿、处理例行的后续跟进。来源：Linear 官方文档</div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="eyebrow">背景</div>
+  <h2>以前只有写代码的人在搭这种自动循环</h2>
+  <p class="lead">今年 6 月起，写代码的人里流行起一种做法：搭一套会自己跑的循环，让循环去催 AI 干活，人不再一句句对着 AI 提要求。这套做法有个名字，叫 loop engineering。Addy Osmani 在 6 月那篇长文里把一个循环拆成了五样东西，再加一份记忆。</p>
+
+  <div class="jx-parts">
+    <div class="pt"><div class="pk">定时自动化</div><div class="pv">到点自己去找活、分活，不用人开工。</div></div>
+    <div class="pt"><div class="pk">worktree</div><div class="pv">给每个干活的 Agent 一份自己的代码副本，几个一起改同一个仓库时不会打架。</div></div>
+    <div class="pt"><div class="pk">skill</div><div class="pv">把项目知识写下来存成文件，省得每次开新会话都从头讲一遍。</div></div>
+    <div class="pt"><div class="pk">连接器</div><div class="pv">把 Agent 接到你已经在用的那些工具上，让它能真的动手而不只是给建议。</div></div>
+    <div class="pt"><div class="pk">子 Agent</div><div class="pv">一个出主意，另一个专门挑毛病。写东西的那个给自己打分，分数都虚高。</div></div>
+    <div class="pt"><div class="pk">记忆</div><div class="pv">第六样。一个活在单次对话之外的地方，记着做完了什么、下一步是什么。他给的例子就是一个 markdown 文件，或者一块 Linear 看板。</div></div>
+  </div>
+
+  <p>这六样东西全长在编程工具里，用它们的人也基本是开发者。Loops 换了对象，接的是产品团队每天在干的那些重复运营活。</p>
+
+  <div class="ba">
+    <div class="side">
+      <div class="t">开发者已经能自动跑的</div>
+      <ul>
+        <li>到点扫一遍昨天的构建失败、新 issue 和最近提交</li>
+        <li>发现值得做的，派一个 Agent 去改，另一个去审</li>
+        <li>连接器替它开代码改动申请、更新工单、往频道里发消息</li>
+      </ul>
+    </div>
+    <div class="side now">
+      <div class="t">产品团队还在人肉盯的</div>
+      <ul>
+        <li>工程师得逐条读进来的 bug 报告，再去查是怎么回事</li>
+        <li>项目经理得在范围变动发生的时候，通知受影响的团队</li>
+        <li>市场得跟着目标日期的变化，改发布排期</li>
+      </ul>
+    </div>
+  </div>
+
+  <p>右边这三件事的流程本身都是清楚的，卡的地方在于：得有人盯着进来的变化，做一次判断，然后动手。那 Loops 要怎么把这类活接过去？先看它长什么样。</p>
+
+  <a class="xcard" href="https://best.xiaohu.ai/article/loop-engineering-playbook/" target="_blank" rel="noopener">
+    <div class="tag">站内相关解读</div>
+    <div class="tt">最近很火的 Loop Engineering 到底是什么</div>
+    <div class="dd">想先把循环工程这套方法本身看明白，站内有一份完整拆解，走的是另一条拆法：从发现任务、交接执行、独立验证，到状态怎么存、调度怎么排。</div>
+  </a>
+</div>
+
+<div class="sec">
+  <div class="eyebrow">怎么构成</div>
+  <h2>一个 loop 是由哪几样东西拼起来的</h2>
+  <p class="lead">建一个 loop 只要两步：用大白话把这件事描述清楚，然后选它是到点跑还是被事件叫醒。展开看，一个 loop 身上挂着四样东西。</p>
+
+  <div class="jx-loop">
+    <svg viewBox="80 0 520 320" role="img" aria-label="loop 的五个环节：等触发、读上下文、判断这次干什么、动手、留下运行记录，循环往复">
+      <circle cx="340" cy="172" r="140" fill="none" stroke="#c9cde6" stroke-width="1.5" stroke-dasharray="5 7"/>
+      <g class="jx-spin"><circle cx="340" cy="32" r="7" fill="#4b53c4" opacity=".85"/></g>
+
+      <g font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="285" y="12" width="110" height="40" rx="10" fill="#ffffff" stroke="#4b53c4" stroke-width="1.2"/>
+        <text x="340" y="37" fill="#1b1c24">等触发</text>
+
+        <rect x="411" y="109" width="124" height="40" rx="10" fill="#ffffff" stroke="#c9cde6" stroke-width="1.2"/>
+        <text x="473" y="134" fill="#1b1c24">读上下文</text>
+
+        <rect x="355" y="265" width="134" height="40" rx="10" fill="#ffffff" stroke="#c9cde6" stroke-width="1.2"/>
+        <text x="422" y="290" fill="#1b1c24">判断这次干什么</text>
+
+        <rect x="205" y="265" width="106" height="40" rx="10" fill="#ffffff" stroke="#c9cde6" stroke-width="1.2"/>
+        <text x="258" y="290" fill="#1b1c24">动手</text>
+
+        <rect x="145" y="109" width="124" height="40" rx="10" fill="#ffffff" stroke="#c9cde6" stroke-width="1.2"/>
+        <text x="207" y="134" fill="#1b1c24">留运行记录</text>
+      </g>
+
+      <g font-family="-apple-system, PingFang SC, sans-serif" text-anchor="middle">
+        <text x="340" y="168" font-size="15" font-weight="700" fill="#4b53c4">一个 loop</text>
+        <text x="340" y="192" font-size="12" fill="#62647a">建一次，之后一直转</text>
+      </g>
+    </svg>
+    <div class="cap">一次运行走完这五步，然后回到等触发。图上那个亮点会一直绕着环转，说明这套流程跑完一次不会停。</div>
+  </div>
+
+  <div class="jx-parts">
+    <div class="pt"><div class="pk">触发器</div><div class="pv">两种。一种是排程，到点跑；另一种是 issue 被建出来或者被改动、并且符合你设的条件时跑，比如某个团队的 Triage 队列（新问题进来先落进的待分派队列）里出现一条新问题。「被改动也算」这条容易被忽略，它直接决定了这个 loop 一天会被叫醒多少次。</div></div>
+    <div class="pt"><div class="pk">指令</div><div class="pv">一段大白话，写清楚你要的结果。也可以让 Agent 帮你把这段写出来，指令框右上角就是这个入口。</div></div>
+    <div class="pt"><div class="pk">工具</div><div class="pv">可选。让它在别的服务里取信息或者动手，比如从 GitHub、Notion、Sentry 里查东西，往 Slack 里发消息。</div></div>
+    <div class="pt"><div class="pk">权限</div><div class="pv">控制它能摸到哪些数据、能做哪些动作。这一块单独一节讲。</div></div>
+  </div>
+
+  <div class="photo-block">
+    <img loading="lazy" src="/media/linear-loops/500613e72b5c9e1637feffd6c4c0e7e331770fdf-8fa0aad5.png" alt="Linear 里一个定时 loop 的配置面板">
+    <div class="photo-cap">一个叫 Product standup prep 的 loop，挂在 Product 团队下。触发方式选的是排程：从 2026 年 7 月 15 日起，每 2 周晚上 9 点前后跑一次。下面 Instructions 框里就是一段大白话指令。来源：Linear 发布页</div>
+  </div>
+
+  <div class="snippet">
+    <div class="lbl">定时 loop 的指令示例 · 每两周准备一次产品站会议程（截图可见部分）</div>
+    <div class="tr">为下一次产品团队站会准备议程。回顾过去 2 周的产品动态，把团队需要当面讨论的关键事项挑出来。重点看这几样：要做的决定、还悬着的问题、有风险的假设。</div>
+    <pre>Prepare the agenda for the next Product team standup.
+
+Review the last 2 weeks of product activity and surface the key things the team should talk about live.
+
+Focus on:
+- decisions to make
+- open questions
+- risky assumptions</pre>
+  </div>
+
+  <div class="keypoint">
+    <span class="tag">归属与版本</span>
+    <p>一个 loop 可以配给某个团队、一组团队，或者整个工作区。有访问权的人都能查看它的指令、看它是怎么配的、翻它每一次运行发生了什么。改动先存成草稿，点了 Publish 才一次性生效；发布过的每个版本都留着，随时能恢复到之前任意一版。有一个例外：被移除的工具恢复不回来，得重新走一遍授权。</p>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="eyebrow">跑一次</div>
+  <h2>它跑一次到底做了什么</h2>
+  <p class="lead">每次触发，Linear Agent 重新读一遍这个 loop 的指令，自己决定这一次该做什么。它能拉的上下文包括 Linear 里的 issue、项目和文档，接进来的代码库，挂上的 MCP 工具，还有这个 loop 之前几次跑的结果。所以它能处理例外、能在信息不全的时候先去问、能在几条路里挑一条。</p>
+
+  <p>官方文档里有个现成的例子，看得比较全：一个叫 RideShare 的工作区，一个叫 Bug investigation 的 loop。先看它的指令。</p>
+
+  <div class="snippet">
+    <div class="lbl">事件 loop 的指令示例 · 新 bug 进 Triage 时自动排查分派（截图可见部分）</div>
+    <div class="tr">当一条 issue 进入 Triage 时，只在它带 Bug 标签或者用了 bug 报告模板的情况下才跑。<br><br>把这条 issue 的描述、标签、评论、附件、关联 issue、相关的客户请求，以及整个工作区里最近的相关 issue 都看一遍。<br><br>先判断信息够不够继续分派。最少要有这几样：期望的行为、实际的行为、复现步骤、设备和系统信息。<br><br>如果缺了实质性的信息，就留一条简短评论，向用户要缺的那部分。<br><br>如果信息够了，评估这几项：严重程度（critical、high、medium、low 四挡，附一句理由）、回归风险（likely、possible、unclear）、重复风险（likely、possible、none found）、最可能归哪个团队、最可能的负责人。</div>
+    <pre>When an issue enters Triage, run only if it either has the Bug label or uses the bug report template.
+
+Review the issue description, labels, comments, attachments, linked issues, related customer requests, and recent relevant issues across the workspace.
+
+First, determine whether there is enough information to continue triage. The minimum needed is:
+- expected behavior
+- actual behavior
+- reproduction steps
+- device and OS information
+
+If materially important information is missing, leave a short comment asking the user for the missing information.
+
+If enough information is present, assess:
+- severity as critical, high, medium, or low, with a short justification
+- regression risk as likely, possible, or unclear
+- duplicate risk as likely, possible, or none found
+- the most likely team
+- the most likely owner</pre>
+  </div>
+
+  <p>这条指令值得多看两眼，因为它示范了写 loop 指令的三个手法。第一个是<b>前置门</b>：开头那句「只在带 Bug 标签或者用了 bug 模板的情况下才跑」，把不该它管的 issue 直接挡在外面。第二个是<b>把输出锁成有限选项</b>：严重程度只能选 critical、high、medium、low，回归风险只能选 likely、possible、unclear，不给它自由发挥的余地，结果才能被后面的流程直接拿去用。第三个是<b>信息不够时不许硬猜</b>：先列清最少需要哪四样，缺了就去评论区问人，而不是凭想象填一个严重程度。</p>
+
+  <p>再看它跑一次的结果。7 月 9 日晚上 11 点 04 分那次，它干了 3 分钟。在 RIDE-10663 这条 issue（飞行模式重连之后加载不出行程历史）上发了一条分派总结，把它关联到 RIDE-10639，按评估结果改了团队、负责人、优先级和工作量预估。这两条 issue 的标题一字不差，属于疑似重复。然后它多走了一步：拿现有的那个修复去验报告里说的 iPhone 17 加 iOS 27 重连路径，结论是修复看着没问题、不用改代码，合并之前还差一次构建加一次真机上的飞行模式复现。</p>
+
+  <div class="photo-block">
+    <img loading="lazy" src="/media/linear-loops/fd188bde19309e260dd9c92798b3a89b5cf2a1d8-52613230.png" alt="Linear 里一个 loop 的运行历史界面">
+    <div class="photo-cap">Bug investigation 这个 loop 的运行历史。左边一列是每一次运行的时间，上方那个开关叫 Show successful runs，控制成功的运行要不要一起列出来；右边上半部分是它的指令，下半部分是这一次做了什么，末尾挂着那条对应的修复分支。来源：Linear 官方文档</div>
+  </div>
+
+  <p>这张图里还有个容易被漏看的细节：这个 loop 是被事件叫醒的，所以跑得相当频繁。光是 7 月 9 日那一天，图上能看见的运行就有 16 次，从下午 5 点 49 一直排到晚上 11 点 12。每一次都单独留一条记录，事后想知道它当时读了什么、动了什么，逐条翻得到。这个频率后面还会再提一次，因为 Loops 是按运行次数收钱的。</p>
+</div>
+
+<div class="sec">
+  <div class="eyebrow">权限</div>
+  <h2>你能给它开多大的口子</h2>
+  <p class="lead">这是一个没人盯着的 Agent，跑在公司的工作区里。所以权限这排开关决定了两件事：它能摸到多少东西，以及它能不能把里面的内容送出去。建 loop 的时候逐项开，用不上的就别开。</p>
+
+  <div class="jx-perm">
+    <div class="pm">
+      <div class="pn">团队访问</div>
+      <p class="pd">它能读写哪些团队的数据。工作区级的 loop、以及公开团队里的 loop，默认能访问所有公开团队；私有团队里的 loop 只能访问那个团队。能访问所有公开团队的 loop，同时也能访问 Initiative、Customer 这类工作区级的对象。</p>
+    </div>
+    <div class="pm warn">
+      <div class="pn">网页搜索</div>
+      <p class="pd">开了之后它能查任意网站，用来做的事比如盯竞品发了什么、翻你们接入的服务的文档。</p>
+      <p class="pw">开这项等于允许工作区内容被送到外部服务。会碰敏感数据的 loop 别开。</p>
+    </div>
+    <div class="pm">
+      <div class="pn">Code Intelligence</div>
+      <p class="pd">Linear 自己的代码库理解能力。开了之后 loop 能翻工作区里已经接入的代码仓库，查 bug 根因、回答代码相关的问题都要靠它。</p>
+    </div>
+    <div class="pm">
+      <div class="pn">编码会话</div>
+      <p class="pd">开了之后它能直接起一个写代码的会话，改完开出一个草稿状态的 pull request 等人看。把实现工作真交出去的 loop 才需要这项。</p>
+    </div>
+    <div class="pm warn">
+      <div class="pn">往外部同步的线程里发言（Externally synced issues and comments）</div>
+      <p class="pd">开了之后它能在跟外部应用双向同步的 issue 或者评论线程里写东西。</p>
+      <p class="pw">这些线程有可能被工作区外面的人看到。比如你在一个公开仓库上开了 GitHub 同步，它就能往那个仓库的 GitHub Issues 里发评论。</p>
+    </div>
+    <div class="pm">
+      <div class="pn">外部来源触发</div>
+      <p class="pd">issue 可以从 Linear 之外建出来，比如一条 Slack 消息、一封发到指定地址的邮件。出于安全考虑，这类 issue 默认不会触发 loop。要让它触发，得在每个 loop 上单独打开指定的外部来源；允许哪些外部来源，由工作区所有者在安全设置里定。</p>
+    </div>
+    <div class="pm">
+      <div class="pn">改触发它的那条 issue 之外的东西</div>
+      <p class="pd">关着的时候，一次运行只能写它被触发的那一条 issue。开了之后，它能写团队访问范围内的任意 issue。</p>
+    </div>
+  </div>
+
+  <div class="photo-block">
+    <img loading="lazy" src="/media/linear-loops/1e2a0a3a5f883454fdf4c77f8eb02d63cf8ea227-e8a5b60a.png" alt="Linear 新建 loop 时的权限面板">
+    <div class="photo-cap">新建 loop 最后一步的权限面板，图上是六项，上面列的第七项「改触发它的那条 issue 之外的东西」不在这个面板里，只写在文档正文中。另外这张图上第二项的开关名写作 Web search，官方文档正文里把同一项叫 Web access。图上外部同步线程和外部来源触发两项是关着的。来源：Linear 官方文档</div>
+  </div>
+
+  <p>工具是另一条口子，但它的边界比权限开关窄。给 loop 挂一个工具，等于授权这个 loop 到那个服务里去动手；能动到哪一步，取的是两个范围的交集：那个集成本身被配置成能干什么，以及这个 loop 的数据范围有多大。另外每个工具还得工作区先批准才能用，工作区管理员在安全设置里定一份允许清单。</p>
+
+  <div class="photo-block">
+    <img loading="lazy" src="/media/linear-loops/883b8bcdb37d7008c82978e00b39120e3bee7b01-69cbb874.png" alt="Linear loop 的工具配置界面">
+    <div class="photo-cap">这个 loop 挂了 Datadog、GitHub、Intercom 三个工具。下面灰条里那行提示：用个人凭据接一个 MCP 服务器，等于让这个 loop 拿到你的个人数据。来源：Linear 官方文档</div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="eyebrow">用法</div>
+  <h2>团队现在拿它干什么</h2>
+  <p class="lead">上一节那个 bug 排查 loop 就是第一个场景，这里不再重复。除它之外，发布页和官方文档一共给了这几种，其中带标记的四条在文档页面上是现成的，点一下「Build this loop」就能照着建一个。</p>
+
+  <div class="jx-use">
+    <div class="uc">
+      <div class="un">派生后续任务 · 可一键建</div>
+      <p class="ud">新的功能需求建好之后，loop 判断要不要分别做 iOS、Android 和 Web 的改动，需要的话建出对应平台的 issue，分给对应的团队。</p>
+    </div>
+    <div class="uc">
+      <div class="un">让计划和文档跟上</div>
+      <p class="ud">每天结束的时候，loop 拿在跑的项目和 Initiative（比项目更大一级的规划单元）去核一份中心发布计划。发现时间或者范围变了，它改文档，并留一条说明为什么改。</p>
+    </div>
+    <div class="uc">
+      <div class="un">事故收尾 · 可一键建</div>
+      <p class="ud">一条带 incident 标签的 issue 被标成完成之后，做一次根因分析，把该跟进的事建成新的 issue。</p>
+    </div>
+    <div class="uc">
+      <div class="un">生成对外说明 · 可一键建</div>
+      <p class="ud">一条 issue 关闭之后，读关掉它的那个 PR（代码改动申请），生成一段给客服用的对客户说明。</p>
+    </div>
+  </div>
+
+  <div class="snippet">
+    <div class="lbl">官方文档举的三条 loop 写法示例（在文档开头的 Overview 里，不是那四条一键建的）</div>
+    <div class="tr">当一条 issue 进入这个团队的分派队列时，用 Code Intelligence 查它可能的根因。如果你觉得能修，就起一个编码会话。<br><br>每周一下午，回顾一下上周有过第一次更新的项目，或者在 @Weekly sync document 里被提到刚启动的项目。往 #product-marketing 频道发一条 Slack 消息，让他们知道接下来有什么。<br><br>当 Mobile 团队里建了一条 issue，如果有必要，分别为 iOS 和 Android 团队建出单独的 issue。</div>
+    <pre>When an issue enters this team's triage queue, investigate its likely root cause with Code Intelligence. If you think you can fix it, start a coding session.
+
+Every Monday afternoon, review projects that had their first update in the last week or were mentioned as newly kicked off in @Weekly sync document. Send a Slack message to the #product-marketing channel so they're aware of what's coming.
+
+When an issue is created in team Mobile, create separate issues for the iOS and Android teams, if relevant.</pre>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="eyebrow">上手</div>
+  <h2>跑一次 Loops 要花多少钱</h2>
+  <p class="lead">Loops 在 Business 和 Enterprise 套餐上可用。从 7 月 20 日起，跑一次要扣工作区的 AI credits。这池钱不是套餐里包的，得管理员另外充；也不是所有 AI 功能都在用它，只有编码会话和 Loops 走这池，其余 AI 功能算在套餐里。它按实际用量扣，不按人头收。</p>
+
+  <div class="stats">
+    <div class="stat"><div class="v">0.07 – 0.2 美元</div><div class="l">跑一次 loop，前提是这一次没有开编码会话</div></div>
+    <div class="stat"><div class="v">3 – 5 美元</div><div class="l">一次编码会话修个小 bug；改文案和样式这种轻活是 0.5 到 1 美元</div></div>
+    <div class="stat"><div class="v">20 美元/席位</div><div class="l">给 Business 和 Enterprise 工作区的促销额度，按工作区汇成一池、自动抵扣，8 月 20 日到期</div></div>
+    <div class="stat"><div class="v">10 / 50 美元</div><div class="l">手动充值一次最少 10 美元，开自动补额一次最少 50 美元</div></div>
+  </div>
+
+  <p>把这个价目表和上一节那个数字放在一起看，才知道一个事件触发的 loop 实际会花多少钱。那个 bug 排查 loop 光 7 月 9 日一天就被叫醒 16 次，按不开编码会话算是一天 1 块 1 到 3 块 2 美元；可它的指令里明写着「路子清楚就直接起编码会话去修」，只要有一次真动手，那一次就是 3 到 5 美元。这也解释了那条指令为什么开头就写「只对带 Bug 标签或者用了 bug 模板的 issue 跑」：前置过滤既是为了结果准，也是为了别乱花钱。</p>
+
+  <p>还有几件跟钱有关的事：用 AI credits 是自愿的，工作区一直不充值，就用不了 Loops 和编码会话，也永远不会被扣钱；额度归零或者促销额度过期之后 loop 会暂停，除非管理员开了自动补额或者另外买了额度，只有开了自动补额工作区才会被自动扣款；充值走 Stripe，跟 Linear 订阅账单分开开票；花在哪个功能、哪个人身上，在设置的账单页能看到实时明细。</p>
+
+  <h3>建一个 loop 有两条路</h3>
+  <p>第一条路是先在聊天里试出来，满意了再把它定成 loop：按 ⌘/Ctrl + J 打开 Linear Agent 聊天，把你想要的结果先调对，不满意就继续提要求，直到产出的东西格式和内容都合适，然后让 Linear 把这段变成一个 loop，缺的字段它会提示你补。文档给了一段现成的开场白，场景是每周四要开项目 check-in 会的负责人：</p>
+
+  <div class="snippet">
+    <div class="lbl">先在 Agent 聊天里试出结果，再变成 loop 的开场白</div>
+    <div class="tr">去看看这个项目的 Slack 频道、上一次更新里还没解决的问题，以及任何看起来相关的 issue 讨论串。在 Meetings 这份项目文档里新加一节，把这些内容按 [某某格式] 写进去。</div>
+    <pre>Check the project Slack channel, open questions in the last update, and any issue threads that seem relevant. Add a new section in the Meetings project document with those details, using a format like [...]</pre>
+  </div>
+
+  <p>第二条路是直接在界面上建：侧边栏工作区那一组里点 Loops，建的是工作区级的；点团队名进去再选 Loops 标签页，建的是这个团队的。之后依次选触发器、写指令、可选挂工具、过一遍范围和权限。</p>
+  <p>谁能建和管 loop 也是可控的：工作区所有者在安全设置里管工作区级的 loop，团队所有者在团队的访问与权限里管本团队的。</p>
+  <p>以后 Linear 打算再加更多触发方式和上下文来源，以及给工作区和团队管理员的治理控制。</p>
+
+  <div class="trycard">
+    <div class="tc-h">🧰 上手卡 · Linear Loops</div>
+    <div class="tc-row"><span class="tc-k">入口</span><a href="https://linear.app/docs/loops" target="_blank" rel="noopener">linear.app/docs/loops</a>；产品里的入口在侧边栏，没有 Business 或 Enterprise 工作区看不到</div>
+    <div class="tc-row"><span class="tc-k">价格</span>按运行次数扣 AI credits：不开编码会话一次 0.07 到 0.2 美元，开了编码会话另算（修小 bug 3 到 5 美元）；现送每席位 20 美元促销额度，8 月 20 日到期</div>
+    <div class="tc-row"><span class="tc-k">门槛</span>要有 Business 或 Enterprise 工作区；AI credits 得管理员主动充值才开通，手动一次最少 10 美元，余额归零 loop 会暂停</div>
+  </div>
+</div>
+
+<div class="tpack"><div class="tp-sub">四段真实的 loop 指令，中英对照，改改就能拿去用（其中两段抄自官方截图里能看清的部分）</div></div>
+
+<div class="srcbox">
+  <div class="sr-row"><div class="sr-k">来源</div><div class="sr-v"><span class="sr-t">Introducing Loops</span><span class="sr-sub">Nan Yu（Linear）<span class="sr-sep">·</span><a href="https://linear.app/now/introducing-loops" target="_blank" rel="noopener">发布页原文</a><span class="sr-sep">·</span>2026-07-20</span></div></div>
+  <div class="sr-row"><div class="sr-k">延伸</div><div class="sr-v"><a href="https://linear.app/docs/loops" target="_blank" rel="noopener">Loops 官方文档</a><span class="sr-sep">·</span><a href="https://linear.app/docs/ai-credits" target="_blank" rel="noopener">AI credits 计费文档</a><span class="sr-sep">·</span><a href="https://addyosmani.com/blog/loop-engineering/" target="_blank" rel="noopener">Addy Osmani 谈 loop engineering</a></div></div>
+  <div class="sr-row"><div class="sr-k">本站说明</div><div class="sr-v">正文里的产品界面图，调度面板那张来自发布页，其余四张来自官方 Loops 文档。权限面板图上第二项的开关名为 Web search，文档正文里同一项写作 Web access，本文两处并列保留。所有价格数字来自 Linear 的 AI credits 计费文档，发布页和 Loops 文档里都没有。第二节里循环的六件构成拆法来自 Addy Osmani 2026 年 6 月的长文，不在 Linear 发布页里；把一天 16 次运行乘上单次价格得出的日成本，是本站基于官方价目表做的推算。</div></div>
+</div>
+
+</div></div><!-- /op-article -->
+<div class="op-view" id="op-board" hidden>
+<div class="inner">
+<div class="kick">One-Pager · 一页纸 · 读完这页 ≈ 读完全文</div>
+
+<h1>自动循环从程序员私下搭的脚本，变成了团队工作区里人人能建、能查的功能</h1>
+
+<p class="dek">Linear 上线 Loops：写一段大白话，它就一直替你盯着 bug 队列，一页带图讲完。</p>
+
+<p class="op-hint">↓ 一页读完 · 有一张会动的图</p>
+
+<div class="sec first">
+  <div class="eyebrow"><span class="n">1</span>这是什么 · 它原来的毛病</div>
+  <p>Linear 是团队用来记 bug、排任务、跟项目的工具。里面每一条待办叫 issue（工单条目）。今年 6 月起，写代码的人流行搭一种会自己跑的循环，让循环去催 AI 干活，人不用一句句提要求，这套做法叫 loop engineering。问题是，这套东西一直只长在程序员的编程工具里。</p>
+  <div class="op-nocan"><span class="ok">✔ 开发者已经能让它自动跑：到点扫一遍昨天的构建失败和新 issue，派一个 AI 去改、另一个去挑毛病，改完自动开代码改动申请、更新工单、往群里发消息</span><br><span class="no">✘ 产品团队还得人肉盯：工程师逐条读进来的 bug 报告再去查是怎么回事，项目经理在范围变动时挨个通知受影响的团队，市场跟着目标日期的变化改发布排期</span><br><span class="cmt">右边这三件事的流程本身都是清楚的。卡的地方在于：得有个人盯着进来的变化，做一次判断，然后动手。</span></div>
+</div>
+
+<div class="sec">
+  <div class="eyebrow"><span class="n">2</span>这次干了什么 · 有啥用</div>
+  <p>Linear 在 7 月 20 日上线了 Loops。你把一件想让它反复做的事用大白话写清楚，再选它是到点跑、还是被某条 issue 的变动叫醒，它就在整个工作区里一直跑下去。原来要人守着的那次判断，现在写成了一段话。</p>
+  <div class="ba">
+    <div class="side">
+      <div class="t">以前 · 谁在干</div>
+      <ul>
+        <li>人守着 Triage（新问题进来先排队等分派的地方）</li>
+        <li>人读描述、翻附件、想想是不是重复的</li>
+        <li>人定严重程度、改团队和负责人</li>
+      </ul>
+      <div class="mono">（没有可写的地方，全靠盯）</div>
+    </div>
+    <div class="side now">
+      <div class="t">现在 · 你写的全部东西</div>
+      <div class="mono">当一条 issue 进入 Triage，只在它带 Bug 标签或者用了 bug 报告模板时才跑。
+
+看完描述、评论、附件和相关 issue。
+
+先判断信息够不够：期望行为、实际行为、复现步骤、设备和系统信息。
+
+缺了就留言问人；够了就评严重程度、回归风险、重复风险，定团队和负责人。</div>
+    </div>
+  </div>
+  <p>同一套写法还能干别的：新需求进来自动派生 iOS、Android、Web 三边的子任务；每天下班核对项目和发布计划文档，变了就改并留一句为什么改；一次事故关掉之后做根因分析、把该跟进的建成新任务。问题也随之而来，这么一段话，它每次被叫醒时是怎么变成动作的？</p>
+</div>
+
+<div class="sec">
+  <div class="eyebrow"><span class="n">3</span>核心机制 · 一张图看懂</div>
+  <p>一个 loop 身上挂四样东西：触发器（到点，或者 issue 符合条件时）、一段大白话指令、可选的外部工具、一排权限开关。它不是照着脚本走固定步骤，每次被叫醒，它重新读一遍你写的那段话，再看当下的材料，自己决定这一次该做什么。下面这张图跟着官方文档里那条真实 bug 走一圈，它来自 Linear 文档展示的一个叫 RideShare 的工作区。</p>
+  <div class="jx-fig">
+    <svg viewBox="0 0 640 360" role="img" aria-label="loop 的一次运行：等触发、读上下文、判断这次干什么、动手、留下运行记录，然后回到等触发">
+      <circle cx="320" cy="180" r="104" fill="none" stroke="var(--p-line)" stroke-width="1.5" stroke-dasharray="5 7"/>
+      <circle r="6" fill="var(--p-accent)">
+        <animateMotion dur="9s" repeatCount="indefinite" path="M320,76 A104,104 0 1,1 319.9,76"/>
+      </circle>
+      <circle r="4" fill="var(--p-accent)" opacity="0.35">
+        <animateMotion dur="9s" begin="-4.5s" repeatCount="indefinite" path="M320,76 A104,104 0 1,1 319.9,76"/>
+      </circle>
+
+      <g font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+        <rect x="274" y="23" width="92" height="38" rx="10" fill="var(--p-bg)" stroke="var(--p-accent)" stroke-width="1.4"/>
+        <text x="320" y="47" fill="var(--p-ink)">等触发</text>
+
+        <rect x="399" y="118" width="104" height="38" rx="10" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="1.4"/>
+        <text x="451" y="142" fill="var(--p-ink)">读上下文</text>
+
+        <rect x="331" y="273" width="140" height="38" rx="10" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="1.4"/>
+        <text x="401" y="297" fill="var(--p-ink)">判断这次干什么</text>
+
+        <rect x="197" y="273" width="84" height="38" rx="10" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="1.4"/>
+        <text x="239" y="297" fill="var(--p-ink)">动手</text>
+
+        <rect x="127" y="118" width="124" height="38" rx="10" fill="var(--p-bg)" stroke="var(--p-line)" stroke-width="1.4"/>
+        <text x="189" y="142" fill="var(--p-ink)">留下运行记录</text>
+      </g>
+
+      <g font-family="-apple-system, PingFang SC, sans-serif" font-size="11" text-anchor="middle" fill="var(--p-dim)">
+        <text x="320" y="14">一条 bug 进了 Triage 队列</text>
+        <text x="451" y="172">读描述、评论、附件和历史</text>
+        <text x="401" y="330">信息够了就定级、找负责人</text>
+        <text x="239" y="330">发总结、改优先级和工作量</text>
+        <text x="189" y="172">这次跑了 3 分钟</text>
+      </g>
+
+      <g font-family="-apple-system, PingFang SC, sans-serif" text-anchor="middle">
+        <text x="320" y="166" font-size="15" font-weight="700" fill="var(--p-accent)">一个 loop</text>
+        <text x="320" y="188" font-size="12" fill="var(--p-dim)">建一次，之后一直转</text>
+        <text x="320" y="208" font-size="12" fill="var(--p-dim)">7 月 9 日转了 16 次</text>
+      </g>
+    </svg>
+    <div class="jx-fig-cap">文档里那条 bug 的实际结果：它发了一条分派总结，认出这条和另一条标题一模一样、关联了过去，改了团队、负责人、优先级和工作量，还拿现成的修复去验了一遍，结论是不用改代码、只差一次真机复现。每一次运行单独留一条记录，事后逐条翻得到它读了什么、动了什么。</div>
+  </div>
+  <div class="why"><span class="ic">⚠️</span><div>这是个没人盯着的 AI，跑在公司工作区里，所以能摸到多少东西全看你开了哪几个开关：网页搜索、翻公司代码库、直接起一个写代码的会话（改完提交成草稿状态的代码改动申请）、往和外部同步的讨论串里发言。开了网页搜索，等于允许工作区内容被送到外部服务；开了外部同步线程，它写的话可能被公司外面的人看到。默认关着的一项是：从 Slack 消息、邮件这类 Linear 之外建出来的 issue 不会触发 loop。</div></div>
+</div>
+
+<div class="sec">
+  <div class="eyebrow"><span class="n">4</span>效果 · 一天多少钱</div>
+  <p>Loops 不按人头收，按被叫醒的次数扣钱。花销大小主要看一件事：你有没有让它动手改代码。还是文档里那条排查 loop，7 月 9 日那天它被叫醒 16 次，两种开法的日成本差出一个量级。</p>
+  <div class="op-race">
+    <div class="op-lane"><div class="lane-l">16 次都开编码会话去修</div><div class="lane-track"><div class="lane-bar b1" style="width:100%"></div></div><div class="lane-v">48–80 美元 / 天</div></div>
+    <div class="op-lane"><div class="lane-l">16 次只排查、不碰代码</div><div class="lane-track"><div class="lane-bar b2" style="width:7%"></div></div><div class="lane-v hot">1.1–3.2 美元 / 天</div></div>
+  </div>
+  <div class="op-race-note">换算依据：一天 16 次来自 Linear 官方文档里那个 loop 的运行历史，单次价格来自 Linear 的 AI credits 计费文档；两者相乘得出的日成本是本站的推算，Linear 没给过这个数。两条差 25 到 44 倍，短条按真实比例只有一两个像素，图上放大过。也正因为如此，那条指令开头才写「只对带 Bug 标签的 issue 跑」，前置过滤既是为了结果准，也是为了别乱花钱。</div>
+  <div class="stats">
+    <div class="stat"><div class="v">0.07–0.2 美元</div><div class="l">跑一次的价钱，前提是这次没动代码</div></div>
+    <div class="stat"><div class="v">3–5 美元</div><div class="l">它一旦决定动手，一次编码会话修个小 bug 的价钱</div></div>
+    <div class="stat"><div class="v">20 美元/席位</div><div class="l">送给 Business 和 Enterprise 工作区的促销额度，8 月 20 日到期</div></div>
+  </div>
+  <p>门槛：要有 Business 或 Enterprise 工作区；这池钱套餐不包，得管理员主动充，手动一次最少 10 美元，余额归零 loop 就暂停。以上价格与额度均出自 Linear 官方计费文档，第三方无从核对。</p>
+</div>
+
+<div class="keypoint op-take"><b>带走一句：</b>写一段大白话，AI 就一直替你盯着队列，代价是它每被叫醒一次都在扣钱，能摸到公司多少数据，全看你开了哪几个开关。</div>
+</div>
+</div>
+<div class="op-view" id="op-comic" hidden>
+<div class="cm-wrap">
+<div class="cm-card">
+  <div class="cm-no">01/04</div>
+  <div class="cm-grid" style="grid-template-columns:1.55fr 1fr;gap:10px;">
+    <div class="cm-panel cm-focus">
+      <div class="cm-cap">周一早上八点，小互打开待分派队列。</div>
+      <div class="cm-sfx">咚</div>
+      <div class="cm-p">新 bug 一条接一条掉进来。</div>
+      <div class="cm-bubble cm-shout">又是十几条！<br>一条条读到几点？</div>
+      <div class="cm-bubble cm-thought">流程我全清楚<br>就是得有人盯着</div>
+    </div>
+    <div class="cm-panel cm-black">
+      <div class="cm-p">人肉盯的三件事</div>
+      <ul class="cm-wall">
+        <li>× 逐条读 bug 报告</li>
+        <li>× 范围一变<br>挨个通知团队</li>
+        <li>× 日期一改<br>跟着改发布排期</li>
+      </ul>
+    </div>
+  </div>
+  <div class="cm-grid" style="grid-template-columns:1fr;">
+    <div class="cm-panel cm-tone">
+      <div class="cm-p">流程本身是清楚的，卡在那次判断得由人来做。</div>
+      <div class="cm-dim">同一套自动循环，写代码的人早就在用了。</div>
+    </div>
+  </div>
+</div>
+
+<div class="cm-card">
+  <div class="cm-no">02/04</div>
+  <div class="cm-grid" style="grid-template-columns:0.42fr 1.58fr;gap:10px;">
+    <div class="cm-panel">
+      <div class="cm-vert">七月二十日</div>
+    </div>
+    <div class="cm-panel cm-black">
+      <div class="cm-sfx">轟</div>
+      <div class="cm-big">Loops</div>
+      <div class="cm-p">写一段大白话，选个触发方式，<br>它就在整个工作区里一直跑。</div>
+    </div>
+  </div>
+  <div class="cm-grid" style="grid-template-columns:1fr 1fr;gap:10px;">
+    <div class="cm-panel cm-speed">
+      <div class="cm-bubble cm-shout">就写句人话？<br>不画流程图？</div>
+    </div>
+    <div class="cm-panel">
+      <div class="cm-cap">小互写的全部东西，</div>
+      <div class="cm-p">「进 Triage 队列的<br>bug，先看信息够<br>不够，缺了就留言<br>问，够了就定级、<br>找负责人。」</div>
+      <div class="cm-dim">Triage：新问题进来先排队等分派的地方</div>
+    </div>
+  </div>
+</div>
+
+<div class="cm-card">
+  <div class="cm-no">03/04</div>
+  <div class="cm-grid" style="grid-template-columns:1.35fr 1fr;gap:10px;">
+    <div class="cm-panel">
+      <div class="cm-cap">它被叫醒一次，就绕这个圈走一趟。</div>
+      <svg viewBox="0 0 200 150" role="img" aria-label="等触发到读材料到自己判断到动手到留记录，回到等触发">
+        <circle cx="100" cy="72" r="52" fill="none" stroke="#1a1a1a" stroke-width="3.5" stroke-dasharray="9 8"/>
+        <polygon points="100,12 110,26 90,26" fill="#1a1a1a"/>
+        <polygon points="158,86 144,96 146,76" fill="#1a1a1a"/>
+        <polygon points="42,86 56,76 58,96" fill="#1a1a1a"/>
+        <circle cx="100" cy="72" r="9" fill="#1a1a1a"/>
+        <text x="100" y="140" text-anchor="middle" font-size="13" fill="#1a1a1a">等触发 → 读材料 → 判断 → 动手 → 留记录</text>
+      </svg>
+    </div>
+    <div class="cm-panel">
+      <div class="cm-bubble cm-shout">每次醒来<br>都干一模一样的？</div>
+      <div class="cm-bubble">不。它重读你那段话，<br>再看这条 bug 的材料，<br>自己定这次干什么。</div>
+      <div class="cm-bubble cm-thought">所以信息不全<br>它会先去问人</div>
+    </div>
+  </div>
+  <div class="cm-grid" style="grid-template-columns:1.7fr 1fr;gap:10px;">
+    <div class="cm-panel cm-tone">
+      <div class="cm-p">一个 loop 身上挂四样：触发器 · 大白话指令 · 工具 · 权限开关。</div>
+      <div class="cm-dim">7 月 9 日这条 loop 被叫醒 16 次，每次单独留一条记录，事后逐条翻得到。</div>
+    </div>
+    <div class="cm-panel cm-black">
+      <div class="cm-big">3 分钟</div>
+      <div class="cm-p">那一次跑完：<br>发总结、认出重复、<br>改优先级和负责人</div>
+    </div>
+  </div>
+</div>
+
+<div class="cm-card">
+  <div class="cm-no">04/04</div>
+  <div class="cm-grid" style="grid-template-columns:1.5fr 1fr;gap:10px;">
+    <div class="cm-panel cm-black">
+      <div class="cm-cap">代价：它每被叫醒一次，都在扣钱。</div>
+      <div class="cm-big">0.07–0.2 美元</div>
+      <div class="cm-p">跑一次，前提是这次没动代码</div>
+    </div>
+    <div class="cm-panel">
+      <div class="cm-big">3–5 美元</div>
+      <div class="cm-p">它一旦决定<br>动手改代码，<br>一次就这个价</div>
+      <div class="cm-dim">送的 20 美元/席位额度 8 月 20 日到期</div>
+    </div>
+  </div>
+  <div class="cm-grid" style="grid-template-columns:1fr;">
+    <div class="cm-panel cm-tone">
+      <div class="cm-bubble cm-thought">所以我那条指令开头才写：<br>只对带 Bug 标签的跑</div>
+      <div class="cm-p">它没人盯着，却跑在公司工作区里。开了网页搜索，工作区内容就可能被送到外部。</div>
+      <div class="cm-dim">价格出自 Linear 的 AI credits 计费文档，第三方无从核对；要 Business 或 Enterprise 工作区，额度归零 loop 会暂停。</div>
+      <div class="cm-cap">带走一句：写一段大白话，AI 就一直替你盯着队列，能摸到公司多少东西，全看你开了哪几个开关。</div>
+      <div class="cm-end">終</div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+</article></div>
+  
+
+  <div class="art-footwrap">
+    <div class="body-end"><span class="mono">↑ 正文结束 · 以下回到统一外壳</span></div>
+    <div class="art-actions">
+      <a class="act primary" href="https://linear.app/now/introducing-loops" target="_blank" rel="noopener">阅读原文 ↗</a>
+      <button class="act" data-act="like">👍 这篇讲明白了</button>
+      <button class="act" data-act="share" data-title="Linear 发布 Loops：用大白话写一条指令，让普通人也能玩转 Loop Engineering">分享</button>
+    </div>
+  </div>
+  <div class="related-wrap"><div class="related-inner">
+    <h2 class="mono">相关解读</h2>
+    <div class="related-grid"><a class="related-card" style="--tint:#df5130" href="/article/openai-presence/">
+      <div class="cat"><span class="sq"></span>产品发布</div>
+      <div class="ti">OpenAI 发布 Presence：企业 AI Agent 上线后怎么管，也做成了产品</div>
+      <div class="when mono">07-23 · 8 分钟</div></a><a class="related-card" style="--tint:#2f7d57" href="/article/yc-rfs-2026/">
+      <div class="cat"><span class="sq"></span>深度</div>
+      <div class="ti">YC：这些方向我们极其看好，如果你在做，赶紧来找我们拿钱！</div>
+      <div class="when mono">07-23 · 10 分钟</div></a><a class="related-card" style="--tint:#2f7d57" href="/article/matt-murphy-anthropic-harness/">
+      <div class="cat"><span class="sq"></span>深度</div>
+      <div class="ti">Anthropic 投资人 Matt Murphy 访谈：Anthropic 营收突破 470 亿美元，模型本身不是胜负关键</div>
+      <div class="when mono">07-23 · 11 分钟</div></a></div>
+  </div></div>
+</main><footer class="site-footer">
+  <div class="footer-cols">
+    <div class="footer-brand">
+      <div class="mark"><span class="brand-mark">小互</span><span class="brand-dot"></span></div>
+      <p>真实为底，讲透为骨，人话为形，朋友感为声。 把任意 AI 文章解读成看得懂的可视化文章。</p>
+    </div>
+    <div class="footer-col foot-jiedu">
+      <div class="h mono">解读</div>
+      <div class="links"><a href="/jiedu/launch/">产品发布</a><a href="/jiedu/tools/">工具教程</a><a href="/jiedu/research/">研究解读</a><a href="/jiedu/deep/">深度</a><a href="/jiedu/business/">商业动态</a></div>
+    </div>
+    <div class="footer-col foot-site">
+      <div class="h mono">站点</div>
+      <div class="links">
+        <a href="/index.html">首页</a>
+        <a href="/jiedu/">全部解读</a>
+        <a href="/search/">搜索</a>
+        <a href="/about/">关于小互</a>
+      </div>
+    </div>
+    <div class="footer-col foot-sub">
+      <div class="h mono">订阅</div>
+      <p>新解读第一时间送达。</p>
+      <form class="sub-form" onsubmit="return window.__subEmail(this)"><input type="email" required placeholder="输入邮箱" aria-label="Email"><button type="submit">订阅</button></form><div class="sub-form-msg mono"></div>
+      <div class="sub-links"><a class="footer-rss" href="https://t.me/xiaohubest_bot?start=zh" target="_blank" rel="noopener"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M21.9 4.4L2.9 11.7c-1 .4-1 1.4 0 1.7l4.6 1.5 1.8 5.5c.3.8 1.2 1 1.8.4l2.6-2.5 4.8 3.5c.6.4 1.4.1 1.6-.6l3.2-15.2c.2-1-.7-1.8-1.4-1.6zM8.5 14.3l9-5.7c.3-.2.5.2.3.4l-7.4 6.8-.3 3-1.6-4.5z"/></svg>Telegram</a><a class="footer-rss" href="/rss.xml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>RSS Feed</a><a class="footer-rss" href="/podcast.xml"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>播客订阅</a></div>
+      <a class="sub-more" href="/subscribe/">全部订阅方式 →</a>
+    </div>
+  </div>
+  <div class="footer-bar"><div class="inner mono">
+    <span>© 2026 小互 · AI 解读站</span>
+    <span>真实为底 · 讲透为骨 · 人话为形 · 朋友感为声</span>
+  </div></div>
+</footer></div><style>.fav-btn{margin-left:10px;border:1px solid var(--line-2);background:transparent;border-radius:999px;padding:3px 12px;font-size:11.5px;color:var(--muted);cursor:pointer;letter-spacing:.5px;flex:0 0 auto}.fav-btn.on{color:var(--ember);border-color:var(--ember);background:color-mix(in srgb,var(--ember) 7%,transparent)}</style><link rel="stylesheet" href="/assets/blocks.css?v=0d367b4c"><style>.md-export{margin:14px 0 4px;padding:12px 14px;border:1px solid var(--line-2,#e7e1d4);border-radius:12px;background:color-mix(in srgb,var(--ember,#df5130) 5%,transparent)}.md-export-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.md-export-btn{appearance:none;border:1px solid var(--line-2,#e7e1d4);background:#fff;border-radius:999px;padding:7px 14px;font-size:12.5px;cursor:pointer;color:var(--ink,#26211f);font-family:inherit;line-height:1.2}.md-export-btn:hover{border-color:var(--ember,#df5130);color:var(--ember,#df5130)}.md-export-btn:disabled{opacity:.55;cursor:wait}.md-export-badge{font-size:11px;letter-spacing:.06em;color:var(--ember,#df5130);border:1px solid color-mix(in srgb,var(--ember,#df5130) 35%,transparent);border-radius:999px;padding:3px 9px;background:color-mix(in srgb,var(--ember,#df5130) 8%,transparent)}.md-export-hint{margin-top:8px;font-size:11.5px;color:var(--muted,#6b6357)}.md-export-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(12px);background:var(--ink,#26211f);color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;pointer-events:none;transition:.2s;z-index:90;max-width:min(92vw,420px);text-align:center}.md-export-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}html.dark .md-export-btn{background:rgba(255,255,255,.04);color:var(--ink)}</style></body></html>

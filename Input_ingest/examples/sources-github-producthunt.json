@@ -1,0 +1,16 @@
+[
+  {
+    "url": "https://github.com/Frisher1/ClaudeCode-Workflow-Lab",
+    "score": 82,
+    "source": "GitHub Search",
+    "also_in": ["造"],
+    "brief": "一份系统梳理 Claude Code workflow pipeline 与 adversarial budget loop 玩法的实战手册，适合对照检查自己的 loop 设计有没有漏掉环节。"
+  },
+  {
+    "url": "https://www.producthunt.com/products/epsilla",
+    "score": 80,
+    "source": "Product Hunt",
+    "also_in": ["造"],
+    "brief": "HarnessRouter 主打一个 API 接入多个 AI agent harness，减少独立开发者重复搭建 Agent 后端的胶水代码。"
+  }
+]

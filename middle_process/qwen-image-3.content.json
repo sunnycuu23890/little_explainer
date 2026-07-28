@@ -1,0 +1,182 @@
+{
+  "meta": {
+    "slug": "qwen-image-3",
+    "title": "通义 Qwen-Image-3.0：一条指令塞进 4.5k token，一次画出九宫格信息图和整版报纸",
+    "dek": "指令上限从上代 1k 提到 4.5k token，10px 小字可辨、12 国语言原生渲染；网页版免费，百炼 qwen-image-3.0-pro 限时免费，但这一代没有开源权重。",
+    "category": "产品发布",
+    "article_type": "product",
+    "source": {
+      "name": "Qwen 官方博客",
+      "title": "Qwen-Image-3.0: 内容丰实、细节真实、知识厚实",
+      "url": "https://qwen.ai/blog?id=qwen-image-3.0",
+      "date": "2026-07-21"
+    },
+    "read_minutes": 11,
+    "palette": { "bg": "#f7f4f9", "ink": "#221a2b", "dim": "#6a6178", "accent": "#6d3fa3", "line": "#e7dfee" }
+  },
+  "tldr": [
+    "阿里通义团队 7 月 21 日发布 Qwen-Image-3.0，系列第三代图像生成基础模型。前两代关键词是「准」和「准多齐美真」，这一代收成一个字：实。",
+    "内容丰实：单条指令上限从上代 1k 提到 4.5k token（中文约三千字），能一次生成九宫格复杂信息图、报纸、分镜这类信息密集的版面。",
+    "细节真实：10px 小字精准渲染，整版报纸、整页 LaTeX 论文、毛孔发丝级人像都排得下、画得清。",
+    "知识厚实：12 国语言原生渲染、100+ 艺术风格、网页游戏直播界面仿真，还能联网取最新世界知识（如某天的天气预报图）。",
+    "上手：Qwen Chat 网页版免费，百炼接口 qwen-image-3.0-pro 当前标限时免费；但与前代不同，这一代发布时没有放出开源权重，也没有给基准跑分或技术报告。"
+  ],
+  "stance": "本文事实与示例图来自 Qwen 官方发布页；官方给出的是自评描述与样例，未附第三方基准、模型卡或技术报告。价格、开源状态、接口可用性为本站另行查证，正文与文末标注了口径。",
+  "sections": [
+    {
+      "eyebrow": "这一代改了什么",
+      "h2": "三代模型各有一个关键词，这一代的关键词是「实」",
+      "blocks": [
+        { "type": "lead", "text": "阿里通义团队 7 月 21 日发布 Qwen-Image-3.0，Qwen-Image 系列的第三代图像生成基础模型。这个系列每一代都用一句话概括自己：初代是「准」，主打把字写对；第二代是「准 多 齐 美 真」，把生图和编辑合进一个模型。这一代收成一个字——实。" },
+        { "type": "photo", "src": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/banner.png", "alt": "Qwen-Image-3.0 头图：由多语言文字构成的起伏画面", "cap": "官方头图本身就是一次演示：整幅画面由起伏的文字构成，混着多国语言的「图像」一词。图片来源：Qwen 发布页", "tall": true },
+        { "type": "p", "text": "「实」拆成三条，构成这次更新的全部能力清单——注意官方给的是自评描述和样例，没有附第三方基准或技术报告。" },
+        { "type": "cap3", "cols": [
+          { "title": "内容丰实", "q": "能画多复杂", "items": ["指令上限 4.5k token（上代 1k）", "横展：多主题并置", "纵深：界面层层嵌套", "报纸、分镜、试卷直出"] },
+          { "title": "细节真实", "q": "能画多逼真", "items": ["10px 小字精准渲染", "毛孔发丝级刻画", "材质与纸张质感", "编辑任务里也能写小字"] },
+          { "title": "知识厚实", "q": "能画多广", "items": ["12 国语言原生渲染", "100+ 艺术风格", "网页游戏直播界面仿真", "联网取最新世界知识"] }
+        ] },
+        { "type": "p", "text": "官方给这次更新定的方向，是从「好看」转向「好用」，瞄的是报纸排版、短剧分镜、复杂界面稿这类干活场景。下面按三条逐个拆。" }
+      ]
+    },
+    {
+      "eyebrow": "能力一 · 内容丰实",
+      "h2": "一张画布上能并排摆多少件事：4.5k token 撑起九宫格信息图",
+      "blocks": [
+        { "type": "jx_what", "text": "单条指令最多能塞 4.5k token，中文大约三千字，上一代是 1k。指令能写多长，直接决定一张图里能安排多少件事、每件事描述得多细。" },
+        { "type": "bars", "rows": [ { "label": "Qwen-Image-3.0", "pct": 100, "num": "4.5k" }, { "label": "Qwen-Image-2.0（上代）", "pct": 22, "num": "1k" } ], "cap": "单条指令的 token 上限对比。token 上限翻了约 4.5 倍，是「内容丰实」的底层支撑。数字为官方自评口径。" },
+        { "type": "photo", "src": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/update2.png", "alt": "一次生成的复杂九宫格，每格是一张不同学科的信息图", "cap": "这张九宫格是一次性生成的、非拼接。九个格子分别是隧道安全漫画、空间几何、《出师表》文体分析、抛体运动、寄生虫科普、医学图解、群论 Sylow 定理、银行内控信息图、细胞 DNA 结构——每格都含精确的中英文字、公式和图表。官方称精准描述完整九宫格需约 3.7k token。图片来源：Qwen 发布页" },
+        { "type": "p", "text": "官方把这种能力叫「横展」：在同一画面里让多种概念有序布局、互不干扰地渲染，考验的是模型的语义并置和空间控制。" }
+      ]
+    },
+    {
+      "eyebrow": "能力二 · 内容丰实",
+      "h2": "画中画中画：一条指令渲染层层嵌套的界面",
+      "blocks": [
+        { "type": "jx_what", "text": "如果说横展是「一张画布摆多少并列元素」，纵深就是「一幅图里能套多少层」。考验的是语义解构与逻辑嵌套。" },
+        { "type": "photo", "src": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/3fa25ce8ca621bc3642b431d6724ecc3.png", "alt": "从外到内嵌套的四层界面：VSCode→千问→微信→咖啡海报", "cap": "一条指令从外到内依次展示：VSCode 编程界面 → 千问聊天界面 → 微信聊天界面 → 手冲咖啡海报，每一层都保持各自 UI 的真实风格与细节。图片来源：Qwen 发布页" }
+      ]
+    },
+    {
+      "eyebrow": "能力三 · 细节真实",
+      "h2": "最小可辨字号做到 10px：整版报纸和整页论文都排得下",
+      "blocks": [
+        { "type": "jx_what", "text": "内容丰实解决「画多少」，细节真实解决「画多细」。一般模型画到 10px 这种字号，笔画会糊成一团、粘连难认；这一代能让小字保持可读。" },
+        { "type": "photo", "src": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/cca131fe-4ba1-409e-9da0-2358ee2bbb41.png", "alt": "一整页代数几何学术论文，含多行 LaTeX 公式推导", "cap": "模型完整渲染了一整页代数几何论文：上标、下标、花括号、分数线、多行对齐等 LaTeX 排版元素均准确呈现，小字号下仍保持可读。图片来源：Qwen 发布页" },
+        { "type": "photo", "src": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/update5.png", "alt": "一张模拟真实印刷效果的报纸", "cap": "一张模型生成的报纸：不仅密集文字准确，还模拟了报纸的真实印刷质感。图片来源：Qwen 发布页" },
+        { "type": "note", "text": "小字渲染是这一代最硬的卖点，但也最需要放大核对——密集文字里个别字符出错在缩略图上不易发现，落到实际生产（如真报纸、真论文排版）前建议逐块检查。" }
+      ]
+    },
+    {
+      "eyebrow": "能力四 · 细节真实",
+      "h2": "毛孔、发丝、水墨笔触：纹理精度逼近摄影级",
+      "blocks": [
+        { "type": "jx_what", "text": "除了文字与排版，细节真实也体现在纹理刻画：肌肤质感、发丝、材质表面，以及生图与编辑一体后在真实图像上叠加细节的能力。" },
+        { "type": "photo", "src": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/people31_seed9999.png", "alt": "人像摄影样例，细腻的皮肤与发丝纹理", "cap": "人像样例：毛孔、发丝纤毫可辨，肌肤质感逼近摄影级。图片来源：Qwen 发布页" },
+        { "type": "photo", "src": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/ab2969ca-90dc-48a8-ae6b-4ef7f01c56a3.png", "alt": "破损传统绘画的修复结果", "cap": "编辑任务示例：给定一幅破损的水墨鹰图，模型以一致笔法补全缺失部分、去除霉斑，同时保持水墨渐变、羽毛质感和构图平衡。图片来源：Qwen 发布页" }
+      ]
+    },
+    {
+      "eyebrow": "能力五 · 知识厚实",
+      "h2": "12 国语言、界面仿真、还能联网取当天的世界知识",
+      "blocks": [
+        { "type": "jx_what", "text": "内容丰实答「画多复杂」，细节真实答「画多逼真」，知识厚实答「画多广」：覆盖 12 国语言、100+ 艺术风格、多种 UI 界面，背后是模型对世界知识的理解，还能联网取最新信息。" },
+        { "type": "photo", "src": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/update4.png", "alt": "基于真实昆虫照片生成的学术信息图", "cap": "基于一张真实昆虫照片，模型添加了分类学信息、形态标注、放大细节视图和比例尺，生成可直接用于学术发表的研究配图。图片来源：Qwen 发布页" },
+        { "type": "photo", "src": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen-Image/image3/download%20(8).png", "alt": "联网生成的某地某日天气预报图", "cap": "联网能力示例：可要求模型生成杭州某具体日期的天气预报图——数据来自实时联网，不只是静态世界知识。图片来源：Qwen 发布页" }
+      ]
+    },
+    {
+      "eyebrow": "上手",
+      "h2": "在哪用、多少钱、能不能自己部署",
+      "blocks": [
+        { "type": "lead", "text": "发布页主讲能力，没怎么讲怎么用。以下入口、价格、开源状态为本站另行查证。" },
+        { "type": "trycard", "product": "Qwen-Image-3.0", "rows": [
+          { "k": "入口", "v": "<a href=\"https://chat.qwen.ai/\" target=\"_blank\" rel=\"noopener\">chat.qwen.ai</a>，选「图像生成」" },
+          { "k": "价格", "v": "Qwen Chat 网页版免费；百炼接口 qwen-image-3.0-pro 当前标限时免费" },
+          { "k": "开源", "v": "与前代不同，这一代发布时未放出开源权重，也没有基准跑分或技术报告" },
+          { "k": "门槛", "v": "网页版直接输指令即可；走接口需阿里云百炼账号和 API Key" }
+        ] },
+        { "type": "ok_timeline", "title": "Qwen-Image 系列关键节点", "items": ["2025 年 8 月 初代 Qwen-Image（关键词「准」，含开源权重）", "2026 年 2 月 Qwen-Image-2.0（关键词「准多齐美真」，生图+编辑合一，1k token）", "2026 年 7 月 21 日 Qwen-Image-3.0（关键词「实」，4.5k token，本次发布未含开源权重）"] }
+      ]
+    }
+  ],
+  "board": {
+    "title": "Qwen-Image-3.0 一句话：从「画得好看」转向「画得能用」",
+    "dek": "指令能写更长、字能印更小、知识能覆盖更广——瞄的是报纸、分镜、界面稿这类干活场景。",
+    "hint": "读完这页 ≈ 读完全文",
+    "sections": [
+      { "num": "01", "eyebrow": "这是什么", "blocks": [
+        { "type": "op_nocan", "ok": "这一代做到的：一次生成九宫格信息图、整版报纸、整页论文，10px 小字可辨，12 国语言", "no": "这一代没给的：开源权重、第三方基准跑分、技术报告", "cmt": "前两代主打「准」和「多」，这一代主打「实」——把图像生成从好看推向好用；但发布方式比前代封闭，只放网页/接口，未放权重。" }
+      ] },
+      { "num": "02", "eyebrow": "关键跃迁", "blocks": [
+        { "type": "ba", "left": { "title": "上代 2.0", "lines": ["指令上限 1k token", "生图+编辑合一", "关键词：准多齐美真"] }, "right": { "title": "这代 3.0", "lines": ["指令上限 4.5k token", "九宫格/报纸/论文直出", "关键词：实"] } }
+      ] },
+      { "num": "03", "eyebrow": "核心机制一张图看懂", "blocks": [
+        { "type": "figure_svg", "svg": "<svg viewBox=\"0 0 600 220\" width=\"100%\" xmlns=\"http://www.w3.org/2000/svg\"><text x=\"150\" y=\"24\" font-size=\"13\" text-anchor=\"middle\" fill=\"#221a2b\" font-weight=\"700\">横展 · 并置</text><g fill=\"none\" stroke=\"#6d3fa3\" stroke-width=\"2\"><rect x=\"40\" y=\"40\" width=\"64\" height=\"44\" rx=\"4\"/><rect x=\"118\" y=\"40\" width=\"64\" height=\"44\" rx=\"4\"/><rect x=\"196\" y=\"40\" width=\"64\" height=\"44\" rx=\"4\"/><rect x=\"40\" y=\"92\" width=\"64\" height=\"44\" rx=\"4\"/><rect x=\"118\" y=\"92\" width=\"64\" height=\"44\" rx=\"4\"/><rect x=\"196\" y=\"92\" width=\"64\" height=\"44\" rx=\"4\"/></g><text x=\"150\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"#6a6178\">一张画布摆多少并列元素（九宫格）</text><text x=\"450\" y=\"24\" font-size=\"13\" text-anchor=\"middle\" fill=\"#221a2b\" font-weight=\"700\">纵深 · 嵌套</text><g fill=\"none\" stroke=\"#6d3fa3\" stroke-width=\"2\"><rect x=\"360\" y=\"40\" width=\"180\" height=\"96\" rx=\"5\"/><rect x=\"384\" y=\"58\" width=\"132\" height=\"66\" rx=\"5\"/><rect x=\"408\" y=\"76\" width=\"84\" height=\"36\" rx=\"5\"/></g><text x=\"450\" y=\"162\" font-size=\"11\" text-anchor=\"middle\" fill=\"#6a6178\">一幅图里套多少层界面（画中画）</text><text x=\"300\" y=\"196\" font-size=\"12\" text-anchor=\"middle\" fill=\"#221a2b\">4.5k token 指令 = 同时撑起「横」与「纵」两种复杂度</text></svg>", "cap": "本站示意图：内容丰实拆成两种能力——横展（同一画布并置多个独立信息块，如九宫格）和纵深（一幅图里层层嵌套界面，如画中画中画），都靠 4.5k token 的指令容量撑起。" }
+      ] },
+      { "num": "04", "eyebrow": "关键数字", "blocks": [
+        { "type": "stats", "items": [ { "v": "4.5k", "l": "单条指令 token 上限（上代 1k）" }, { "v": "10px", "l": "可精准渲染的最小字号" }, { "v": "12 国", "l": "原生渲染的语言数" } ] },
+        { "type": "race", "lanes": [ { "label": "上代 1k token", "pct": 22, "value": "1k" }, { "label": "这代 4.5k token", "pct": 100, "value": "4.5k", "hot": true } ], "note": "指令容量对比，条长按 1k:4.5k 画。数字为官方自评口径，本次发布未附第三方基准。" }
+      ] }
+    ],
+    "take": "Qwen-Image-3.0 把图像生成推向「生产力工具」——<b>能塞更长指令、印更小的字、覆盖更广的知识</b>。代价是这一代发布更封闭：只给网页和接口，<b>没有开源权重，也没有可复核的基准</b>。"
+  },
+  "comic": {
+    "cards": [
+      { "grids": [
+        { "cols": "1.6fr 1fr", "panels": [
+          { "texture": "tone", "cap": "以前让 AI 画一张复杂的信息图，指令刚写长就撑不住了。", "bubble": "字太多、格子太满，它就开始乱画。", "p": "上一代指令上限 1k token，复杂版面一多就顾此失彼。" },
+          { "p": "报纸？<br>九宫格？<br>先别想。", "dim": "指令一长<br>就崩。" }
+        ] },
+        { "cols": "1fr", "panels": [ { "black": true, "big": "4.5k token", "p": "这一代把指令上限提到 4.5k，中文约三千字——终于装得下一整套复杂版面。" } ] }
+      ] },
+      { "grids": [
+        { "cols": "1fr 1.4fr", "panels": [
+          { "texture": "focus", "sfx": "唰", "p": "一条指令下去，九个格子的信息图一次成型。" },
+          { "cap": "隧道安全、群论定理、DNA 结构……每格都是一张独立的复杂图。", "bubble": "这九张，是一次画出来的，不是拼的。", "p": "官方称精准描述这张九宫格要约 3.7k token。" }
+        ] },
+        { "cols": "1fr", "panels": [ { "vert": "字字如印", "p": "10px 的小字也印得清——整版报纸、整页论文都排得下。" } ] }
+      ] },
+      { "grids": [
+        { "cols": "1.4fr 1fr", "panels": [
+          { "cap": "会 12 国语言，还能联网查当天的天气。", "bubble": "杭州今天的天气预报图？我联网查一下。", "bubble_type": "shout", "p": "知识厚实：语言、界面、世界知识，还能取实时信息。" },
+          { "texture": "tone", "p": "毛孔、发丝、水墨笔触，纹理也逼近摄影级。" }
+        ] },
+        { "cols": "1fr", "panels": [ { "p": "从「画得好看」，正式转向「画得能用」。" } ] }
+      ] },
+      { "grids": [
+        { "cols": "1fr", "panels": [ { "black": true, "big": "但这次没开源", "p": "和前代不同，3.0 只给网页和接口，没放开源权重，也没给基准跑分。" } ] },
+        { "cols": "1fr", "panels": [ { "texture": "tone", "cap": "想用的话——", "p": "Qwen Chat 网页版免费，百炼接口限时免费；想自己部署，这一代暂时不行。" } ] }
+      ], "end": true }
+    ]
+  },
+  "srcbox": {
+    "source_sub": "Qwen 官方发布博客",
+    "extended": [
+      { "label": "Qwen Chat 图像生成入口", "url": "https://chat.qwen.ai/" }
+    ],
+    "notes": "正文示例图均取自 Qwen 官方发布页（每张已标「图片来源：Qwen 发布页」），四格漫画与一页纸「横展/纵深」机制图由本站绘制。以下事实与数字来自官方发布页：4.5k token 上限、九宫格约 3.7k token、10px 小字、12 国语言、100+ 风格——均为官方自评口径，发布页未附第三方基准、模型卡或技术报告。以下为本站另行查证：发布日期 2026-07-21（经 Unite.AI、Decrypt 等第三方报道确认；原文抓取的元数据误标为 07-16）、网页版免费与百炼 qwen-image-3.0-pro 限时免费、这一代未放出开源权重。系列各代发布时间与关键词取自官方历史信息。价格方面本篇只确认了当前限免，上代与百炼各档历史价格未逐档查证，标为可补。"
+  },
+  "facts_ledger": [
+    { "fact": "发布主体与日期：阿里通义 2026-07-21", "level": "L0", "certainty": "confirmed", "destination": "lead+tldr", "keyphrase": "7 月 21 日" },
+    { "fact": "这一代关键词是「实」，前两代是准/准多齐美真", "level": "L0", "certainty": "confirmed", "destination": "h1+tldr+ba", "keyphrase": "关键词是「实」" },
+    { "fact": "指令上限 4.5k token，上代 1k", "level": "L0", "certainty": "confirmed", "destination": "cap3+bars+stats+race", "keyphrase": "4.5k" },
+    { "fact": "九宫格一次生成，精描述约 3.7k token", "level": "L0", "certainty": "confirmed", "destination": "photo+comic", "keyphrase": "3.7k" },
+    { "fact": "10px 小字精准渲染", "level": "L0", "certainty": "confirmed", "destination": "能力三+stats", "keyphrase": "10px" },
+    { "fact": "整页 LaTeX 论文 / 整版报纸渲染", "level": "L0", "certainty": "confirmed", "destination": "能力三 photo", "keyphrase": "论文" },
+    { "fact": "纵深：多层界面嵌套", "level": "L0", "certainty": "confirmed", "destination": "能力二", "keyphrase": "嵌套" },
+    { "fact": "毛孔发丝级纹理 + 生图编辑一体", "level": "L0", "certainty": "confirmed", "destination": "能力四", "keyphrase": "毛孔" },
+    { "fact": "12 国语言原生渲染", "level": "L0", "certainty": "confirmed", "destination": "cap3+能力五+stats", "keyphrase": "12 国" },
+    { "fact": "100+ 艺术风格", "level": "L0", "certainty": "confirmed", "destination": "cap3+能力五", "keyphrase": "100+" },
+    { "fact": "联网取最新世界知识", "level": "L0", "certainty": "confirmed", "destination": "能力五 photo", "keyphrase": "联网" },
+    { "fact": "网页版免费 + 百炼 pro 限时免费", "level": "L0", "certainty": "external", "destination": "trycard+tldr", "keyphrase": "限时免费" },
+    { "fact": "这一代未放开源权重、无基准无技术报告", "level": "L0-B", "certainty": "external", "destination": "tldr+op_nocan+trycard+take", "keyphrase": "没有开源权重" },
+    { "fact": "官方给的是自评描述与样例，非第三方基准", "level": "L0-B", "certainty": "confirmed", "destination": "stance+多处 cap", "keyphrase": "自评" },
+    { "fact": "方向从好看转向好用", "level": "L0", "certainty": "confirmed", "destination": "总起收尾+take", "keyphrase": "好用" },
+    { "fact": "营销语（轻松/纤毫毕现/愉快）、总结复述段", "level": "L2", "destination": "dropped" }
+  ],
+  "verification": [
+    { "field": "发布日期", "sources": ["Unite.AI 2026-07-21/22", "Decrypt", "原文抓取 meta（07-16，判定为 Jina 抓取错误）"], "verdict": "裁决 2026-07-21：第三方报道（第 2 级）×2 + 官方素材文件名时间戳（第 3 级）高于抓取元数据（第 5 级）" },
+    { "field": "开源权重状态", "sources": ["Unite.AI《Launches Without Benchmarks or Weights》", "Decrypt"], "verdict": "确认这一代发布未含开源权重、无基准与技术报告；与前代含权重形成对照，L0-B 结论边界" },
+    { "field": "价格/限免", "sources": ["Qwen 发布页/百炼接口口径"], "verdict": "网页版免费、qwen-image-3.0-pro 限时免费；上代及百炼各档历史价格未逐档查证，标为可补；如变动以官方为准" }
+  ]
+}

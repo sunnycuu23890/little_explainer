@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="description" content="__DEK__">
+<style>
+__CSS__
+/* ── 独立产物外壳微调（无站点后端功能） ── */
+.standalone-header{border-bottom:1px solid var(--line,#e4ddcf);background:var(--surface,#fff)}
+.standalone-header .inner-bar{max-width:980px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:10px}
+.standalone-header .brand{font-weight:800;font-size:15px;color:var(--ink,#1b1a17);letter-spacing:.02em}
+.standalone-header .brand-sub{font-size:11.5px;color:var(--muted,#857f73);font-family:ui-monospace,monospace;letter-spacing:.08em}
+.standalone-footer{border-top:1px solid var(--line,#e4ddcf);margin-top:0;padding:26px 24px 40px;text-align:center;font:12px/1.8 ui-monospace,monospace;color:var(--muted,#857f73);background:var(--bg,#f4f1ea)}
+body{margin:0;background:var(--bg,#f4f1ea)}
+</style>
+</head>
+<body>
+<header class="standalone-header"><div class="inner-bar">
+  <span class="brand">__BRAND__</span><span class="brand-sub">__BRAND_SUB__</span>
+</div></header>
+
+<div class="art-crumb-bar"><div class="art-crumb mono">
+  <span>解读</span><span class="slash">/</span><span>__CATEGORY__</span>
+</div></div>
+
+<div class="art-trustwrap"><div class="trust-bar">
+  <span class="ck"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="var(--verify,#2f7d57)" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg><b>已核对</b></span>
+  <span class="div"></span>
+  <span class="lbl mono">来源</span><span class="src" style="cursor:default">__SOURCE_NAME__</span>
+  <span class="spacer"></span>
+  <span class="when mono">__DATE__ · __MINUTES__ 分钟</span>
+</div></div>
+
+<div class="body-divider"><span class="mono">↓ 以下为文章正文 · 每篇配色字体各不相同</span></div>
+
+__ARTICLE__
+
+<div class="art-actions">
+  <a class="act primary" href="__SOURCE_URL__" target="_blank" rel="noopener">阅读原文 ↗</a>
+</div>
+
+<footer class="standalone-footer">__FOOTER_NOTE__</footer>
+
+<script>
+__JS__
+</script>
+</body>
+</html>

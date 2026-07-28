@@ -1,0 +1,38 @@
+{
+  "url": "https://huggingface.co/blog/security-incident-july-2026",
+  "slug": "security-incident-july-2026",
+  "fetched_at": "2026-07-23T09:38:29+00:00",
+  "mode": "ssr",
+  "adapter": "HuggingFaceBlogAdapter",
+  "artifacts": [
+    {
+      "name": "original.md",
+      "ok": true,
+      "method": "github_raw",
+      "path": "ingested/security-incident-july-2026/original.md",
+      "bytes": 5611,
+      "seconds": 3.3,
+      "error": null
+    },
+    {
+      "name": "original-page.html",
+      "ok": true,
+      "method": "direct",
+      "path": "ingested/security-incident-july-2026/original-page.html",
+      "bytes": 638146,
+      "seconds": 9.4,
+      "error": null
+    },
+    {
+      "name": "original-content.html",
+      "ok": true,
+      "method": "markdown_it",
+      "path": "ingested/security-incident-july-2026/original-content.html",
+      "bytes": 6589,
+      "seconds": 0.0,
+      "error": null
+    }
+  ],
+  "image_checks": [],
+  "warnings": []
+}

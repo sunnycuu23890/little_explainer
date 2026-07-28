@@ -1,0 +1,315 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Explainer content JSON（结构化中间层）",
+  "description": "「原文 → 解读版」的中间层契约：LLM 按转化规律文档填此结构，scripts/render.py 确定性渲染为单文件 HTML。字段语义见 middle_process/original-to-explainer-transform-rules.md 与 component-library.md。",
+  "type": "object",
+  "required": ["schema_version", "meta", "editorial_plan", "tldr", "sections", "board", "comic", "srcbox", "facts_ledger", "evidence"],
+  "properties": {
+    "schema_version": {
+      "const": 2,
+      "description": "v2 分离来源模态、编辑主线和可审计证据绑定"
+    },
+    "meta": {
+      "type": "object",
+      "required": ["slug", "title", "dek", "category", "article_type", "source", "read_minutes", "palette"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "description": "重写后的钩子标题（§2.1：事件类反差 / 产品类能力数字 / 研究类论点）" },
+        "dek": { "type": "string", "description": "副标题：最硬的 2-3 个数字或可用性事实" },
+        "category": { "enum": ["深度", "产品发布", "研究解读", "实用指南", "访谈解读", "开源项目"] },
+        "article_type": { "enum": ["product", "incident", "research", "guide", "open_source_project", "interview_opinion"] },
+        "source": {
+          "type": "object",
+          "required": ["name", "title", "url", "date"],
+          "properties": {
+            "name": { "type": "string" },
+            "title": { "type": "string", "description": "原文标题" },
+            "url": { "type": "string" },
+            "date": { "type": "string", "description": "文章填发布日期；仓库/产品页填最近更新时间、上线日期或「未披露」，须经 §3.5 核验闭环裁决" },
+            "kind": {
+              "enum": ["article", "docs", "video", "podcast", "github_repository", "product_hunt"],
+              "default": "article",
+              "description": "来源语义类型；旧内容省略时按 article"
+            },
+            "platform": { "type": "string", "description": "GitHub / Product Hunt / 原站名称" },
+            "score": { "type": "integer", "minimum": 0, "maximum": 100, "description": "newsletter/搜索阶段的发现评分" },
+            "discovered_via": { "type": "string", "description": "发现渠道，如 GitHub Search / Product Hunt" },
+            "also_in": { "type": "array", "items": { "type": "string" }, "description": "同时所属栏目" },
+            "brief": { "type": "string", "description": "输入清单里的原始简报，保留作审计，不替代 source_profile" },
+            "repository": { "type": "string", "description": "GitHub owner/repo" },
+            "product_slug": { "type": "string", "description": "Product Hunt products/<slug>" },
+            "video_id": { "type": "string", "description": "YouTube/视频平台稳定 ID" }
+          }
+        },
+        "read_minutes": { "type": "integer" },
+        "palette": {
+          "type": "object",
+          "required": ["bg", "ink", "dim", "accent", "line"],
+          "description": "生成规律见组件库 §2.2：先定 accent，其余同族派生",
+          "properties": {
+            "bg": { "type": "string" }, "ink": { "type": "string" }, "dim": { "type": "string" },
+            "accent": { "type": "string" }, "line": { "type": "string" }
+          }
+        }
+      }
+    },
+    "tldr": {
+      "type": "array", "minItems": 4, "maxItems": 6,
+      "items": { "type": "string" },
+      "description": "一分钟速览：每条独立成立；涉及规模/时间/价格/上限必带数字"
+    },
+    "stance": {
+      "type": ["string", "null"],
+      "description": "立场条：谁发布的、口径谁定的、评估状态、哪些是站外补充。纯事实综述型（research）可为 null"
+    },
+    "editorial_plan": {
+      "type": "object",
+      "description": "写 sections 前先确定编辑主线，防止把指南/访谈强套产品模板",
+      "required": [
+        "reader_problem", "one_sentence_thesis", "question_chain",
+        "must_preserve_examples", "external_questions", "why_this_order"
+      ],
+      "properties": {
+        "reader_problem": { "type": "string", "minLength": 10 },
+        "one_sentence_thesis": { "type": "string", "minLength": 10 },
+        "question_chain": {
+          "type": "array", "minItems": 3, "maxItems": 10,
+          "items": { "type": "string", "minLength": 4 }
+        },
+        "must_preserve_examples": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "external_questions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "why_this_order": { "type": "string", "minLength": 10 }
+      }
+    },
+    "sections": {
+      "type": "array", "minItems": 5, "maxItems": 14,
+      "description": "正文视图小节，推进模板见 §2.3（事件/产品/研究各异）",
+      "items": {
+        "type": "object",
+        "required": ["eyebrow", "h2", "blocks"],
+        "properties": {
+          "eyebrow": { "type": "string", "description": "导航标签：产品类「能力一 · X」/ 事件类阶段角色 / 研究类编号" },
+          "h2": { "type": "string", "description": "本节问题或本节结论，人话叙事句" },
+          "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } },
+          "citations": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "本节使用的 evidence.id；渲染为可点击来源"
+          }
+        }
+      }
+    },
+    "board": {
+      "type": "object",
+      "required": ["title", "dek", "sections", "take"],
+      "description": "一页纸视图：编号 01-0N，「读完这页 ≈ 读完全文」",
+      "properties": {
+        "title": { "type": "string" },
+        "dek": { "type": "string" },
+        "hint": { "type": "string", "default": "读完这页 ≈ 读完全文" },
+        "sections": {
+          "type": "array", "minItems": 3, "maxItems": 6,
+          "items": {
+            "type": "object",
+            "required": ["num", "eyebrow", "blocks"],
+            "properties": {
+              "num": { "type": "string", "description": "01/02/03…" },
+              "eyebrow": { "type": "string" },
+              "blocks": { "type": "array", "items": { "$ref": "#/$defs/block" } }
+            }
+          }
+        },
+        "take": { "type": "string", "description": "带走一句（keypoint op-take），可含 <b> 强调" }
+      }
+    },
+    "comic": {
+      "type": "object",
+      "required": ["cards"],
+      "description": "秒懂漫画：按叙事需要 4-5 张卡，一条故事线",
+      "properties": {
+        "cards": {
+          "type": "array", "minItems": 4, "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["grids"],
+            "properties": {
+              "grids": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["cols", "panels"],
+                  "properties": {
+                    "cols": { "type": "string", "description": "grid-template-columns 值，如 1.7fr 1fr 或 1fr" },
+                    "panels": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "texture": { "enum": ["tone", "speed", "focus", null], "description": "网点/速度线/集中线" },
+                          "black": { "type": "boolean", "description": "黑底强调格" },
+                          "cap": { "type": "string", "description": "旁白框" },
+                          "svg": { "type": "string", "description": "手绘线稿 SVG（4px 黑描边风格）" },
+                          "bubble": { "type": "string", "description": "对白气泡" },
+                          "bubble_type": { "enum": ["normal", "thought", "shout", null] },
+                          "sfx": { "type": "string", "description": "拟声词（轟/唰）" },
+                          "vert": { "type": "string", "description": "竖排大字" },
+                          "big": { "type": "string", "description": "大字结论/数字" },
+                          "p": { "type": "string" },
+                          "dim": { "type": "string", "description": "弱化小字" },
+                          "wall": { "type": "array", "items": { "type": "string" }, "description": "勘误墙条目" }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "end": { "type": "boolean", "description": "末卡右下角「終」章印" }
+            }
+          }
+        }
+      }
+    },
+    "srcbox": {
+      "type": "object",
+      "required": ["source_sub", "extended", "notes"],
+      "properties": {
+        "source_sub": { "type": "string", "description": "出处描述（含原文链接文案与日期）" },
+        "extended": {
+          "type": "array",
+          "items": { "type": "object", "required": ["label", "url"], "properties": { "label": {"type": "string"}, "url": {"type": "string"} } }
+        },
+        "notes": { "type": "string", "description": "本站说明（总闸）：自绘图、站外补充、推演项、口径取舍，一段话集中交代" }
+      }
+    },
+    "facts_ledger": {
+      "type": "array",
+      "description": "原子事实台账（§3.2）：审计轨道，不渲染进页面；compare.py 用它核对 L0 无丢失",
+      "items": {
+        "type": "object",
+        "required": ["fact", "level", "destination"],
+        "properties": {
+          "fact": { "type": "string", "description": "一个可独立丢失的原子事实" },
+          "qualifier": { "type": ["string", "null"], "description": "范围限定词（a limited set / several / more than 17,000）" },
+          "level": { "enum": ["L0", "L0-B", "L1", "L1-E", "L2"] },
+          "certainty": { "enum": ["confirmed", "unresolved", "external", "inference", null], "description": "确定性：已确认/尚未结论/站外补充/本站推演" },
+          "destination": { "type": "string", "description": "解读版去向（组件/视图），L2 填 dropped" },
+          "keyphrase": { "type": ["string", "null"], "description": "该事实在产出 HTML 中必然出现的关键短语/数字（供 compare.py 机检 L0 覆盖）" },
+          "transform_note": { "type": ["string", "null"], "description": "强化/弱化/换算说明" },
+          "source_span": { "type": ["string", "null"], "description": "原文中的可定位短语/小节；外部事实写 evidence:<id>" },
+          "evidence_ids": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "支持该事实的 evidence.id"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "description": "可审计证据包；原文与站外补料都必须有 URL、等级和裁决",
+      "items": {
+        "type": "object",
+        "required": ["id", "claim", "url", "title", "tier", "verdict", "retrieved_at"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "claim": { "type": "string", "minLength": 6 },
+          "url": { "type": "string", "pattern": "^https?://" },
+          "title": { "type": "string", "minLength": 1 },
+          "tier": { "enum": ["primary", "official_secondary", "independent", "discovery_only"] },
+          "verdict": { "enum": ["supports", "contradicts", "context", "unresolved"] },
+          "retrieved_at": { "type": "string" },
+          "source_span": { "type": ["string", "null"] },
+          "note": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "verification": {
+      "type": "array",
+      "description": "§3.5 核验闭环记录：触发清单字段的查证过程",
+      "items": {
+        "type": "object",
+        "required": ["field", "verdict"],
+        "properties": {
+          "field": { "type": "string" },
+          "sources": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                { "type": "string" },
+                {
+                  "type": "object",
+                  "required": ["evidence_id", "url", "tier"],
+                  "properties": {
+                    "evidence_id": { "type": "string" },
+                    "url": { "type": "string", "pattern": "^https?://" },
+                    "tier": { "enum": ["primary", "official_secondary", "independent", "discovery_only"] }
+                  }
+                }
+              ]
+            }
+          },
+          "verdict": { "type": "string", "description": "裁决结果与依据等级；无法核实时写降级方式" }
+        }
+      }
+    },
+    "source_profile": {
+      "type": "object",
+      "description": "GitHub/Product Hunt 来源必填的产品身份卡，固定渲染进正文开场，防止只讲新闻热度却没讲清产品。",
+      "required": ["what_it_is", "core_capabilities", "target_users", "how_to_use", "limitations", "evidence_basis"],
+      "properties": {
+        "what_it_is": { "type": "string", "minLength": 20, "description": "一句讲清产品/仓库是什么，不用营销口号" },
+        "core_capabilities": {
+          "type": "array", "minItems": 2, "maxItems": 6,
+          "items": { "type": "string", "minLength": 6 },
+          "description": "必须带走的 2-6 条核心能力/内容"
+        },
+        "target_users": { "type": "string", "minLength": 6, "description": "适合谁、解决什么场景" },
+        "how_to_use": { "type": "string", "minLength": 10, "description": "入口、安装/接入/阅读方式或最短上手路径" },
+        "limitations": {
+          "type": "array", "minItems": 1, "maxItems": 5,
+          "items": { "type": "string", "minLength": 6 },
+          "description": "价格、成熟度、许可、未验证主张、缺失信息等边界"
+        },
+        "evidence_basis": { "type": "string", "minLength": 10, "description": "哪些来自 README/Product Hunt/maker 自述，哪些经站外核验" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "meta": {
+            "properties": {
+              "source": {
+                "properties": {
+                  "kind": { "enum": ["github_repository", "product_hunt"] }
+                },
+                "required": ["kind"]
+              }
+            }
+          }
+        }
+      },
+      "then": { "required": ["source_profile"] }
+    }
+  ],
+  "$defs": {
+    "block": {
+      "type": "object",
+      "required": ["type"],
+      "description": "内容块。type 决定渲染组件（映射表见 transform-rules §5）。各 type 的字段：p/lead/hook_big{text} why{html} keypoint{tag,paras[]} jx_what{text} note{text} calib{ok[],spec[]} jx_two{cards[{head,paras[],sub}]} ba{left{title,lines[]},right{title,lines[]}} op_nocan{ok,no,cmt} chain{title,steps[{head,desc}],span} steps{items[{text,tag}],end_last} flow{input,node,outputs[]} bars{rows[{label,pct,num,dim}],cap} stats{items[{v,l}]} race{lanes[{label,pct,value,hot,color}],note} photo{src,alt,cap,tall} figure_svg{svg,cap} table{headers[],rows[[]],hi_rows[]} quote{text,cite} code_snippet{label,translation,pre} did_list{items[]} action_list{title,items[{bold,who,text,detail}]} trycard{product,rows[{k,v}]} cap3{cols[{title,q,items[]}]} ok_timeline{title,items[]} score{rows[{dimension,verdict,evidence,level:near|far|none}],cap} html{html 逃生舱，bespoke jx-* 图解用}",
+      "properties": {
+        "type": {
+          "enum": ["p", "lead", "hook_big", "why", "keypoint", "jx_what", "note", "calib", "jx_two", "ba", "op_nocan", "chain", "steps", "flow", "bars", "stats", "race", "photo", "figure_svg", "table", "quote", "code_snippet", "did_list", "action_list", "trycard", "cap3", "ok_timeline", "score", "html"]
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

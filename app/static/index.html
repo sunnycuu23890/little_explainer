@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="把新闻摘要中的链接变成可解释的三视图 HTML。">
+  <title>解释工房 · Explainer Desk</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="masthead">
+    <a class="wordmark" href="/" aria-label="解释工房首页">
+      <span class="wordmark-cn">解释工房</span>
+      <span class="wordmark-en">EXPLAINER DESK</span>
+    </a>
+    <div class="issue">
+      <span>LOCAL EDITION</span>
+      <time id="today"></time>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="kicker"><span>01</span> 新闻进，解释出</p>
+      <h1 id="page-title">把一条摘要，<br>展开成一篇<span>看得懂</span>的解释。</h1>
+      <p class="intro">粘贴含链接的新闻摘要。系统会抓取原文、拆解事实、生成三视图，并把每个结果保存为独立 HTML。</p>
+    </section>
+
+    <section class="workbench">
+      <form id="generate-form" class="input-panel">
+        <div class="panel-heading">
+          <label for="summary">新闻摘要 / SOURCE NOTES</label>
+          <span id="source-count">等待输入</span>
+        </div>
+        <div class="paper">
+          <textarea id="summary" name="summary" required spellcheck="false" placeholder="- **[文章标题](https://example.com/article) — 评分: 80 | 来源: Newsletter**
+  **简报: 这里粘贴为什么值得读，以及你关心的问题。**"></textarea>
+        </div>
+        <fieldset class="mode-picker">
+          <legend>生成档位</legend>
+          <label>
+            <input type="radio" name="mode" value="standard" checked>
+            <span><b>标准</b><small>完整推理 · 最多 3 轮修复</small></span>
+          </label>
+          <label>
+            <input type="radio" name="mode" value="fast">
+            <span><b>快速</b><small>低推理 · 最多 2 轮修复</small></span>
+          </label>
+        </fieldset>
+        <div class="form-footer">
+          <p>提交后输入框立即恢复；支持继续追加新任务。</p>
+          <button id="submit-button" type="submit">
+            <span>加入制作队列</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+        <p id="form-error" class="form-error" role="alert" hidden></p>
+      </form>
+
+      <aside class="process-panel" aria-labelledby="process-title">
+        <div class="panel-heading">
+          <h2 id="process-title">并行机房 / LIVE QUEUE</h2>
+          <span id="scheduler-state" class="state-pill">SYNC</span>
+        </div>
+        <div class="scheduler-grid" aria-live="polite">
+          <div class="machine-stat">
+            <span>DOWNLOAD</span>
+            <strong><i id="downloads-active">0</i>/<i id="downloads-limit">4</i></strong>
+            <small><b id="downloads-queued">0</b> 篇排队</small>
+          </div>
+          <div class="machine-stat hot">
+            <span>GENERATE</span>
+            <strong><i id="generations-active">0</i>/<i id="generations-limit">2</i></strong>
+            <small><b id="generations-queued">0</b> 篇排队</small>
+          </div>
+        </div>
+        <ol class="queue-rules">
+          <li><span>01</span>新任务可以随时加入</li>
+          <li><span>02</span>每篇独立完成、独立交付</li>
+          <li><span>03</span>重复链接优先复用历史</li>
+        </ol>
+        <p class="machine-note" id="scheduler-note">正在读取本地任务历史…</p>
+      </aside>
+    </section>
+
+    <section id="results-section" class="results-section" aria-labelledby="results-title">
+      <div class="results-heading">
+        <div>
+          <p class="kicker"><span>02</span> 今日出刊</p>
+          <h2 id="results-title">任务队列与历史</h2>
+        </div>
+        <p id="results-summary">刷新页面也不会丢失；完成一篇，链接就出现一篇。</p>
+      </div>
+      <div class="history-toolbar">
+        <div class="history-filters" role="group" aria-label="筛选任务">
+          <button type="button" class="is-on" data-filter="all">全部</button>
+          <button type="button" data-filter="active">进行中</button>
+          <button type="button" data-filter="completed">已完成</button>
+          <button type="button" data-filter="failed">失败 / 中断</button>
+        </div>
+        <span id="history-count">0 个任务</span>
+      </div>
+      <div id="results-list" class="history-list" aria-live="polite"></div>
+      <div id="history-empty" class="history-empty">
+        <strong>还没有出刊记录</strong>
+        <span>把第一条新闻摘要送进制作台。</span>
+      </div>
+      <button id="load-more" class="load-more" type="button" hidden>继续翻阅旧刊 ↓</button>
+    </section>
+  </main>
+
+  <footer>
+    <span>EXPLANATION_HTML</span>
+    <p>事实以原文为准；无法核验的信息会在成品中降级标注。</p>
+  </footer>
+
+  <dialog id="preview-dialog" class="preview-dialog">
+    <div class="preview-head">
+      <div>
+        <span>PROOF VIEW</span>
+        <strong id="preview-title">解释页预览</strong>
+      </div>
+      <div class="preview-actions">
+        <a id="preview-open" href="#" target="_blank" rel="noopener">新窗口打开 ↗</a>
+        <button id="preview-close" type="button" aria-label="关闭预览">关闭</button>
+      </div>
+    </div>
+    <iframe id="preview-frame" title="生成的解释页预览" sandbox="allow-scripts allow-popups"></iframe>
+  </dialog>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
